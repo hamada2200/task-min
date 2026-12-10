@@ -145,7 +145,36 @@
             cursor: pointer;
         }
 
-        /* Referral Box (Home Page) */
+        /* Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-top: 14px;
+            text-align: center;
+        }
+
+        .stat-box {
+            background: #12141a;
+            padding: 14px;
+            border-radius: 12px;
+            border: 1px solid var(--card-border);
+        }
+
+        /* Social Rows */
+        .platform-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .platform-row:last-child {
+            border-bottom: none;
+        }
+
+        /* Referral Box */
         .ref-link-box {
             background: #0f1115;
             border: 1px dashed var(--gold);
@@ -162,6 +191,52 @@
         .ref-actions {
             display: flex;
             gap: 10px;
+        }
+
+        /* Market / Tasks Tabs */
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 14px;
+        }
+
+        .filter-tab {
+            background: #181b21;
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+
+        .filter-tab.active {
+            background: rgba(245, 176, 39, 0.15);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
+
+        .task-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .task-reward {
+            color: var(--gold);
+            font-weight: 800;
+            font-size: 13px;
+            margin-top: 4px;
         }
 
         /* Attractive Mining Page */
@@ -243,34 +318,6 @@
             width: 0%;
             background: linear-gradient(90deg, #d9910d, #ffd166);
             transition: width 0.4s ease;
-        }
-
-        /* Profile & Social Linking */
-        .stats-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-            margin-top: 14px;
-            text-align: center;
-        }
-
-        .stat-box {
-            background: #12141a;
-            padding: 14px;
-            border-radius: 12px;
-            border: 1px solid var(--card-border);
-        }
-
-        .platform-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 14px 0;
-            border-bottom: 1px solid var(--card-border);
-        }
-
-        .platform-row:last-child {
-            border-bottom: none;
         }
 
         /* Modal for Strict Bio Verification */
@@ -359,52 +406,72 @@
     <div class="header">
         <div class="balance-pill">
             <span>TG</span>
-            <span id="headerBalance">0.000</span>
+            <span id="headerBalance">500.000</span>
         </div>
         <div class="logo">GO TASK 🚀</div>
     </div>
 
-    <!-- 1. الصفحة الرئيسية (مع نظام الإحالة) -->
+    <!-- 1. الصفحة الرئيسية (الرصيد + الإحصائيات + الحسابات المرتبطة + نظام الإحالة) -->
     <div id="page-home" class="page active">
-        <div class="card">
-            <div class="card-title">👋 أهلاً بك، <span id="homeUserName" style="color: var(--gold);">مستخدم</span></div>
-            <p style="color: var(--text-muted); font-size: 14px; line-height: 1.5;">
-                أنجز المهام، عدّن العملات سحابياً، وادعُ أصدقاءك لمضاعفة أرباحك من TG coins.
-            </p>
+        <div class="card" style="text-align: center;">
+            <div id="autoUsername" style="font-size: 18px; font-weight: 800; color: var(--gold); direction: ltr;">@loading...</div>
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div id="homeCompletedTasks" style="font-size: 20px; font-weight: 800; color: var(--green);">0</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">المهام المنجزة</div>
+                </div>
+                <div class="stat-box">
+                    <div id="homeBalance" style="font-size: 20px; font-weight: 800; color: var(--gold);">500.000</div>
+                    <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">TG coins</div>
+                </div>
+            </div>
         </div>
 
+        <!-- نظام الإحالة في الصفحة الأولى -->
         <div class="card">
-            <div class="card-title">🎁 نظام الإحالة ودعوة الأصدقاء</div>
+            <div class="card-title">🎁 دعوة الأصدقاء (نظام الإحالة)</div>
             <p style="color: var(--text-muted); font-size: 13px;">
-                شارك رابط دعوتك الخاص واحصل على مكافأة فورية عن كل صديق ينضم ويفعّل حسابه!
+                شارك رابط دعوتك الخاص واكسب مكافآت TG coins عن كل صديق ينضم!
             </p>
             <div class="ref-link-box" id="refLinkDisplay">جاري توليد الرابط...</div>
             <div class="ref-actions">
                 <button class="btn-gold" style="flex: 2;" onclick="shareReferral()">مشاركة الرابط 🚀</button>
                 <button class="btn-dark" style="flex: 1;" onclick="copyReferral()">نسخ 📋</button>
             </div>
-            <div style="margin-top: 14px; text-align: center; font-size: 13px; color: var(--text-muted);">
-                عدد المدعوين المسجلين: <strong id="refCount" style="color: var(--gold);">0</strong>
+            <div style="margin-top: 12px; text-align: center; font-size: 13px; color: var(--text-muted);">
+                عدد المدعوين: <strong id="refCount" style="color: var(--gold);">0</strong>
             </div>
         </div>
 
+        <!-- الحسابات المرتبطة (تيليجرام جاهز تلقائياً والباقي للربط) -->
         <div class="card">
-            <div class="card-title">📋 المهام المتاحة</div>
-            <p id="tasksStatusText" style="color: var(--text-muted); font-size: 13px; text-align: center; padding: 10px 0;">
-                يتم جلب المهام والتحقق من الاشتراكات عبر المنصة...
+            <div class="card-title">🔗 الحسابات المرتبطة (التحقق عبر البايو)</div>
+            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px; line-height: 1.5;">
+                حساب تيليجرام مربوط تلقائياً. لربط باقي المنصات ضع كود التحقق في البايو لتتمكن من تنفيذ مهامها.
             </p>
+            <div id="socialList"></div>
         </div>
     </div>
 
-    <!-- 2. صفحة السوق -->
+    <!-- 2. صفحة السوق (سوق المهام والاشتراكات) -->
     <div id="page-market" class="page">
-        <div class="card" style="text-align: center; padding: 40px 20px;">
-            <div style="font-size: 42px; margin-bottom: 12px;">🏪</div>
-            <h3 style="margin-bottom: 8px;">سوق الاستبدال والترقيات</h3>
-            <p style="color: var(--text-muted); font-size: 14px;">
-                استبدل عملات TG coins أو قم بترقية سرعة التعدين السحابي قريباً.
+        <div class="card" style="padding: 16px;">
+            <div class="card-title" style="margin-bottom: 6px;">🏪 سوق المهام والاشتراكات</div>
+            <p style="color: var(--text-muted); font-size: 13px;">
+                نفّذ المهام المتاحة وسيتم التحقق من اشتراكك وتنفيذك تلقائياً عبر المنصة.
             </p>
         </div>
+
+        <div class="filter-tabs" id="marketFilters">
+            <div class="filter-tab active" onclick="filterTasks('ALL', this)">الكل</div>
+            <div class="filter-tab" onclick="filterTasks('Telegram', this)">Telegram</div>
+            <div class="filter-tab" onclick="filterTasks('X', this)">X</div>
+            <div class="filter-tab" onclick="filterTasks('Facebook', this)">Facebook</div>
+            <div class="filter-tab" onclick="filterTasks('TikTok', this)">TikTok</div>
+            <div class="filter-tab" onclick="filterTasks('YouTube', this)">YouTube</div>
+        </div>
+
+        <div id="tasksContainer"></div>
     </div>
 
     <!-- 3. صفحة التعدين السحابي الجذابة -->
@@ -412,7 +479,7 @@
         <div class="card mining-card">
             <div style="color: var(--text-muted); font-size: 13px;">رصيدك الأساسي</div>
             <div style="font-size: 26px; font-weight: 800; color: var(--gold); margin-top: 4px;">
-                TG coins <span id="mainBalance">0.000</span>
+                TG coins <span id="miningMainBalance">500.000</span>
             </div>
 
             <div class="mining-circle-wrapper" onclick="boostTap()">
@@ -439,30 +506,25 @@
     <!-- 4. صفحة حسابي -->
     <div id="page-profile" class="page">
         <div class="card" style="text-align: center;">
-            <div id="autoUsername" style="font-size: 18px; font-weight: 800; color: var(--gold); direction: ltr;">@loading...</div>
-            <div id="adminBadge" style="display: none; margin-top: 6px; font-size: 11px; color: var(--green);">👑 حساب تجريبي / مطور</div>
+            <div style="font-size: 40px; margin-bottom: 8px;">👤</div>
+            <div id="profileFullName" style="font-size: 18px; font-weight: 800;">مستخدم</div>
+            <div id="profileUsername" style="font-size: 14px; color: var(--gold); direction: ltr; margin-top: 4px;">@username</div>
+            <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">UID: <span id="profileUid">0</span></div>
+
             <div class="stats-grid">
                 <div class="stat-box">
-                    <div id="completedTasks" style="font-size: 20px; font-weight: 800; color: var(--green);">0</div>
+                    <div id="profileCompletedTasks" style="font-size: 20px; font-weight: 800; color: var(--green);">0</div>
                     <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">المهام المنجزة</div>
                 </div>
                 <div class="stat-box">
-                    <div id="profileBalance" style="font-size: 20px; font-weight: 800; color: var(--gold);">0.000</div>
+                    <div id="profileBalance" style="font-size: 20px; font-weight: 800; color: var(--gold);">500.000</div>
                     <div style="font-size: 12px; color: var(--text-muted); margin-top: 4px;">TG coins</div>
                 </div>
             </div>
         </div>
-
-        <div class="card">
-            <div class="card-title">🔗 الحسابات المرتبطة (التحقق عبر البايو)</div>
-            <p style="color: var(--text-muted); font-size: 13px; margin-bottom: 12px; line-height: 1.5;">
-                يجب وضع كود التحقق في وصف حسابك (Bio) ليتم التحقق منه تلقائياً عبر المنصة.
-            </p>
-            <div id="socialList"></div>
-        </div>
     </div>
 
-    <!-- نافذة التحقق الصارم من البايو -->
+    <!-- نافذة التحقق الصارم من البايو (لغير تيليجرام) -->
     <div class="modal-overlay" id="verifyModal">
         <div class="modal-box">
             <h3 id="modalPlatformTitle" style="margin-bottom: 10px; color: var(--gold);">ربط الحساب</h3>
@@ -508,46 +570,57 @@
         // ================= إعدادات البوت والمنصة =================
         const BOT_USERNAME = "YourBotUsername"; // ضع يوزر بوتك هنا بدون @
         const WEBHOOK_URL = "PUT_YOUR_NEW_WEBHOOK_URL_HERE"; // ضع رابط Webhook الجديد هنا
-        const TEST_ADMIN_UID = 8052667357; // معرف التجربة الخاص بك
+        const TEST_ADMIN_UID = 8052667357;
         // ========================================================
 
-        // 1. جلب بيانات المستخدم تلقائياً من تيليجرام
-        const tgUser = tg.initDataUnsafe?.user || { id: TEST_ADMIN_UID, first_name: "مطور النظام", username: "" };
+        // جلب بيانات المستخدم تلقائياً من تيليجرام
+        const tgUser = tg.initDataUnsafe?.user || { id: TEST_ADMIN_UID, first_name: "Mohamed", username: "" };
         const startParam = tg.initDataUnsafe?.start_param || "";
-        const displayUsername = tgUser.username ? `@${tgUser.username}` : `ID: ${tgUser.id}`;
+        const tgHandle = tgUser.username ? `@${tgUser.username}` : `ID: ${tgUser.id}`;
 
-        document.getElementById("homeUserName").innerText = tgUser.first_name;
-        document.getElementById("autoUsername").innerText = displayUsername;
+        document.getElementById("autoUsername").innerText = tgHandle;
+        document.getElementById("profileFullName").innerText = tgUser.first_name;
+        document.getElementById("profileUsername").innerText = tgHandle;
+        document.getElementById("profileUid").innerText = tgUser.id;
 
-        // رابط الإحالة الخاص بالمستخدم
+        // رابط الإحالة
         const inviteUrl = `https://t.me/${BOT_USERNAME}?start=${tgUser.id}`;
         document.getElementById("refLinkDisplay").innerText = inviteUrl;
 
-        // كود تحقق فريد لكل مستخدم بناءً على ID الخاص به
+        // كود التحقق للبايو
         const userBioCode = `GT-${String(tgUser.id).slice(-5)}`;
         document.getElementById("bioVerifyCode").innerText = userBioCode;
 
-        // المتغيرات والحالة (رصيد تجريبي خاص لمعرفك 8052667357)
+        // الرصيد والمهام
         const isTestUser = Number(tgUser.id) === TEST_ADMIN_UID;
-        if (isTestUser) {
-            document.getElementById("adminBadge").style.display = "block";
-        }
-
         let balance = isTestUser ? 500.000 : 10.000;
         let mined = 0.000;
+        let completedTasksCount = 0;
         let selectedPlatform = "";
-        const platforms = ["Telegram", "X", "Facebook", "TikTok", "YouTube"];
+
+        // تيليجرام مربوط تلقائياً ولا يحتاج ربط، باقي المنصات فقط تحتاج ربط
+        const otherPlatforms = ["X", "Facebook", "TikTok", "YouTube"];
         let linkedAccounts = {};
+
+        // مهام افتراضية في السوق (ويتم تحديثها من المنصة إذا أرسلت مهام)
+        let marketTasks = [
+            { id: "task_tg_1", platform: "Telegram", title: "اشتراك في القناة الرسمية", reward: 1.500, url: `https://t.me/${BOT_USERNAME}`, done: false },
+            { id: "task_x_1", platform: "X", title: "متابعة الحساب الرسمي على X", reward: 2.000, url: "https://x.com", done: false },
+            { id: "task_yt_1", platform: "YouTube", title: "الاشتراك في قناة اليوتيوب", reward: 2.500, url: "https://youtube.com", done: false }
+        ];
+        let currentTaskFilter = "ALL";
 
         function updateBalancesUI() {
             const bStr = balance.toFixed(3);
             document.getElementById("headerBalance").innerText = bStr;
-            document.getElementById("mainBalance").innerText = bStr;
+            document.getElementById("homeBalance").innerText = bStr;
+            document.getElementById("miningMainBalance").innerText = bStr;
             document.getElementById("profileBalance").innerText = bStr;
             document.getElementById("minedAmount").innerText = mined.toFixed(3);
+            document.getElementById("homeCompletedTasks").innerText = completedTasksCount;
+            document.getElementById("profileCompletedTasks").innerText = completedTasksCount;
         }
 
-        // التنقل بين الصفحات
         function switchPage(pageId, el) {
             document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
             document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
@@ -567,7 +640,7 @@
             tg.showAlert("تم نسخ رابط الدعوة الخاص بك ✅");
         }
 
-        // التعدين السحابي الحي
+        // التعدين السحابي
         let progressPct = 0;
         setInterval(() => {
             progressPct += 20;
@@ -596,11 +669,20 @@
             tg.showAlert(`تم إضافة ${amountToClaim.toFixed(3)} TG coins إلى رصيدك! 🎉`);
         }
 
-        // عرض قائمة المنصات الاجتماعية
+        // عرض الحسابات المرتبطة في الصفحة الرئيسية (تيليجرام جاهز تلقائياً)
         function renderSocialList() {
             const container = document.getElementById("socialList");
-            container.innerHTML = "";
-            platforms.forEach(plat => {
+            container.innerHTML = `
+                <div class="platform-row">
+                    <span style="color: var(--green); font-size: 12px; font-weight: bold;">جاهز تلقائياً</span>
+                    <div style="text-align: right;">
+                        <div style="font-weight: 700; font-size: 15px;">Telegram</div>
+                        <span style="color: var(--green); font-size: 12px;">✅ مرتبط (${tgHandle})</span>
+                    </div>
+                </div>
+            `;
+
+            otherPlatforms.forEach(plat => {
                 const linkedUser = linkedAccounts[plat];
                 const statusHtml = linkedUser
                     ? `<span style="color: var(--green); font-size: 12px;">✅ مرتبط (${linkedUser})</span>`
@@ -624,7 +706,7 @@
         function openVerifyModal(plat) {
             selectedPlatform = plat;
             document.getElementById("modalPlatformTitle").innerText = `ربط وتأكيد حساب ${plat}`;
-            document.getElementById("socialUsernameInput").value = plat === "Telegram" && tgUser.username ? `@${tgUser.username}` : "";
+            document.getElementById("socialUsernameInput").value = "";
             document.getElementById("verifyModal").style.display = "flex";
         }
 
@@ -637,23 +719,21 @@
             tg.showAlert(`تم نسخ الكود: ${userBioCode}`);
         }
 
-        // التحقق الصارم قبل الربط وإرسال الطلب للمنصة
+        // التحقق الصارم لربط المنصات الأخرى عبر المنصة
         async function submitSocialVerification() {
             let inputUser = document.getElementById("socialUsernameInput").value.trim();
-
-            // 1. منع الأحرف العشوائية أو الفارغة في الواجهة
             const cleanUser = inputUser.replace(/^@/, "");
             const validRegex = /^[a-zA-Z0-9._]{3,32}$/;
+
             if (!validRegex.test(cleanUser)) {
-                tg.showAlert("⚠️ اسم المستخدم غير صالح! يرجى إدخال يوزر حقيقي (أحرف إنجليزية وأرقام فقط، 3 أحرف على الأقل).");
+                tg.showAlert("⚠️ اسم المستخدم غير صالح! أدخل يوزر حقيقي (أحرف إنجليزية وأرقام فقط، 3 أحرف على الأقل).");
                 return;
             }
 
             const btn = document.getElementById("confirmVerifyBtn");
-            btn.innerText = "جاري التحقق من البايو...";
+            btn.innerText = "جاري التحقق...";
             btn.disabled = true;
 
-            // 2. إرسال الطلب للمنصة للتحقق الفعلي من وجود الكود في البايو
             const res = await sendToPlatform({
                 action: "verify_social",
                 platform: selectedPlatform,
@@ -668,13 +748,98 @@
                 linkedAccounts[selectedPlatform] = `@${cleanUser}`;
                 renderSocialList();
                 closeVerifyModal();
-                tg.showAlert(`تم التحقق من الكود وربط حساب ${selectedPlatform} بنجاح! ✅`);
+                tg.showAlert(`تم التحقق وربط حساب ${selectedPlatform} بنجاح! ✅`);
             } else {
-                tg.showAlert(res?.message || `❌ فشل التحقق! تأكد من وضع الكود (${userBioCode}) في البايو الخاص بحسابك ثم حاول مجدداً.`);
+                tg.showAlert(res?.message || `❌ فشل التحقق! تأكد من وضع الكود (${userBioCode}) في البايو ثم أعد المحاولة.`);
             }
         }
 
-        // دالة التواصل الموحدة مع منصة Bots.Business
+        // عرض وتنفيذ المهام في صفحة السوق
+        function filterTasks(platform, tabEl) {
+            currentTaskFilter = platform;
+            document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+            tabEl.classList.add("active");
+            renderMarketTasks();
+        }
+
+        function renderMarketTasks() {
+            const container = document.getElementById("tasksContainer");
+            const filtered = currentTaskFilter === "ALL"
+                ? marketTasks
+                : marketTasks.filter(t => t.platform === currentTaskFilter);
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<div class="card" style="text-align:center; color: var(--text-muted); font-size: 13px;">لا توجد مهام متاحة في هذا القسم حالياً.</div>`;
+                return;
+            }
+
+            container.innerHTML = "";
+            filtered.forEach(task => {
+                const actionBtn = task.done
+                    ? `<button class="btn-dark" disabled style="color: var(--green);">منجزة ✅</button>`
+                    : `<div style="display:flex; flex-direction:column; gap:6px;">
+                         <button class="btn-dark" onclick="openTaskUrl('${task.url}')">تنفيذ 🔗</button>
+                         <button class="btn-sm-gold" id="btn-check-${task.id}" onclick="verifyTaskCompletion('${task.id}')">تحقق ✅</button>
+                       </div>`;
+
+                container.innerHTML += `
+                    <div class="task-card">
+                        <div>
+                            <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 3px;">${task.platform}</div>
+                            <div style="font-weight: 700; font-size: 14px;">${task.title}</div>
+                            <div class="task-reward">+${task.reward.toFixed(3)} TG coins</div>
+                        </div>
+                        ${actionBtn}
+                    </div>
+                `;
+            });
+        }
+
+        function openTaskUrl(url) {
+            if (url.includes("t.me")) {
+                tg.openTelegramLink(url);
+            } else {
+                tg.openLink(url);
+            }
+        }
+
+        async function verifyTaskCompletion(taskId) {
+            const task = marketTasks.find(t => t.id === taskId);
+            if (!task) return;
+
+            // التحقق من ربط الحساب أولاً إذا كانت المهمة لغير تيليجرام
+            if (task.platform !== "Telegram" && !linkedAccounts[task.platform]) {
+                tg.showAlert(`⚠️ يجب ربط حسابك في ${task.platform} من الصفحة الرئيسية أولاً قبل التحقق من المهمة.`);
+                return;
+            }
+
+            const btn = document.getElementById(`btn-check-${taskId}`);
+            btn.innerText = "جاري الفحص...";
+            btn.disabled = true;
+
+            const res = await sendToPlatform({
+                action: "verify_task",
+                task_id: task.id,
+                platform: task.platform,
+                reward: task.reward
+            });
+
+            btn.innerText = "تحقق ✅";
+            btn.disabled = false;
+
+            if (res && res.verified === true) {
+                task.done = true;
+                balance += Number(task.reward);
+                completedTasksCount += 1;
+                updateBalancesUI();
+                renderMarketTasks();
+                tg.showAlert(`🎉 تم التحقق من الاشتراك وإضافة +${task.reward.toFixed(3)} TG coins!`);
+            } else {
+                tg.showAlert(res?.message || "❌ لم يتم العثور على اشتراكك بعد. تأكد من إتمام المهمة وحاول مجدداً.");
+            }
+        }
+
+        // التواصل الموحد مع منصة Bots.Business
         async function sendToPlatform(payloadData) {
             if (!WEBHOOK_URL || WEBHOOK_URL.includes("PUT_YOUR")) return null;
             try {
@@ -698,18 +863,23 @@
             }
         }
 
-        // تهيئة الصفحة عند الفتح وجلب بيانات المستخدم والمهام من المنصة
         async function initApp() {
             updateBalancesUI();
             renderSocialList();
+            renderMarketTasks();
+
             const initRes = await sendToPlatform({ action: "init_user" });
             if (initRes && initRes.success) {
                 if (typeof initRes.balance === "number") balance = initRes.balance;
                 if (typeof initRes.referrals === "number") document.getElementById("refCount").innerText = initRes.referrals;
-                if (typeof initRes.completed_tasks === "number") document.getElementById("completedTasks").innerText = initRes.completed_tasks;
+                if (typeof initRes.completed_tasks === "number") completedTasksCount = initRes.completed_tasks;
                 if (initRes.linked_accounts) {
                     linkedAccounts = initRes.linked_accounts;
                     renderSocialList();
+                }
+                if (Array.isArray(initRes.tasks)) {
+                    marketTasks = initRes.tasks;
+                    renderMarketTasks();
                 }
                 updateBalancesUI();
             }
