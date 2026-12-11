@@ -1,1589 +1,1421 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>GO TASK 🚀</title>
-<script src="https://telegram.org/js/telegram-web-app.js"></script>
-<style>
-:root {
---bg-dark: #0b0c0e;
---card-bg: #15171b;
---card-gradient: linear-gradient(145deg, #1d1a14 0%, #14161a 65%);
---card-border: #252830;
---gold: #f5b027;
---gold-soft: rgba(245, 176, 39, 0.14);
---gold-glow: rgba(245, 176, 39, 0.3);
---text-main: #ffffff;
---text-muted: #8a909e;
---green: #10b981;
---red: #ef4444;
-}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GO TASK 🚀</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        :root {
+            --bg-dark: #0b0c0e;
+            --card-bg: #15171b;
+            --card-gradient: linear-gradient(145deg, #1d1a14 0%, #14161a 65%);
+            --card-border: #252830;
+            --gold: #f5b027;
+            --gold-soft: rgba(245, 176, 39, 0.14);
+            --gold-glow: rgba(245, 176, 39, 0.3);
+            --text-main: #ffffff;
+            --text-muted: #8a909e;
+            --green: #10b981;
+            --red: #ef4444;
+        }
 
-* {
-box-sizing: border-box;
-margin: 0;
-padding: 0;
-font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
--webkit-tap-highlight-color: transparent;
-}
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
 
-body {
-background-color: var(--bg-dark);
-color: var(--text-main);
-padding-bottom: 85px;
-min-height: 100vh;
-overflow-x: hidden;
-}
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            padding-bottom: 85px;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
 
-.page {
-display: none;
-padding: 14px 16px 24px;
-animation: fadeIn 0.2s ease;
-}
+        .page {
+            display: none;
+            padding: 14px 16px 24px;
+            animation: fadeIn 0.2s ease;
+        }
 
-.page.active {
-display: block;
-}
+        .page.active {
+            display: block;
+        }
 
-@keyframes fadeIn {
-from { opacity: 0; transform: translateY(5px); }
-to { opacity: 1; transform: translateY(0); }
-}
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
 
-/* Top Welcome */
-.top-welcome {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 14px;
-}
+        /* Top Welcome */
+        .top-welcome {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
 
-.brand-subtitle {
-font-size: 13px;
-font-weight: 800;
-color: var(--gold);
-margin-bottom: 2px;
-}
+        .brand-subtitle {
+            font-size: 13px;
+            font-weight: 800;
+            color: var(--gold);
+            margin-bottom: 2px;
+        }
 
-.welcome-name {
-font-size: 21px;
-font-weight: 800;
-color: #fff;
-}
+        .welcome-name {
+            font-size: 21px;
+            font-weight: 800;
+            color: #fff;
+        }
 
-.avatar-hex {
-width: 46px;
-height: 46px;
-border-radius: 14px;
-background: linear-gradient(135deg, #f5b027, #b87b08);
-color: #0b0c0e;
-font-weight: 900;
-font-size: 20px;
-display: flex;
-align-items: center;
-justify-content: center;
-box-shadow: 0 4px 15px var(--gold-glow);
-}
+        .avatar-hex {
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, #f5b027, #b87b08);
+            color: #0b0c0e;
+            font-weight: 900;
+            font-size: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 15px var(--gold-glow);
+        }
 
-/* Hero Balance Card */
-.hero-balance-card {
-background: var(--card-gradient);
-border: 1px solid rgba(245, 176, 39, 0.25);
-border-radius: 22px;
-padding: 20px;
-margin-bottom: 16px;
-box-shadow: 0 10px 30px rgba(0,0,0,0.4);
-}
+        /* Hero Balance Card */
+        .hero-balance-card {
+            background: var(--card-gradient);
+            border: 1px solid rgba(245, 176, 39, 0.25);
+            border-radius: 22px;
+            padding: 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+        }
 
-.hero-top-row {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 8px;
-}
+        .hero-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
 
-.balance-label {
-font-size: 13px;
-color: var(--text-muted);
-}
+        .balance-label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
 
-.tier-badge {
-background: #22252d;
-border: 1px solid #343844;
-color: #d1d5db;
-padding: 5px 14px;
-border-radius: 20px;
-font-size: 12px;
-font-weight: 700;
-}
+        .tier-badge {
+            background: #22252d;
+            border: 1px solid #343844;
+            color: #d1d5db;
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+        }
 
-.hero-amount {
-font-size: 38px;
-font-weight: 900;
-color: #ffffff;
-margin: 6px 0 14px;
-direction: ltr;
-text-align: right;
-}
+        .hero-amount {
+            font-size: 38px;
+            font-weight: 900;
+            color: #ffffff;
+            margin: 6px 0 14px;
+            direction: ltr;
+            text-align: right;
+        }
 
-.hero-amount span.unit {
-font-size: 16px;
-color: var(--gold);
-font-weight: 700;
-}
+        .hero-amount span.unit {
+            font-size: 16px;
+            color: var(--gold);
+            font-weight: 700;
+        }
 
-.hero-tagline {
-font-size: 13px;
-font-weight: 700;
-color: var(--gold);
-background: rgba(245, 176, 39, 0.08);
-border: 1px solid rgba(245, 176, 39, 0.2);
-border-radius: 12px;
-padding: 9px 12px;
-text-align: center;
-}
+        .withdraw-progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
 
-/* Cards */
-.card {
-background: var(--card-bg);
-border: 1px solid var(--card-border);
-border-radius: 20px;
-padding: 18px;
-margin-bottom: 16px;
-}
+        .progress-bar {
+            width: 100%;
+            height: 6px;
+            background: #22252d;
+            border-radius: 10px;
+            overflow: hidden;
+        }
 
-.card-header {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 12px;
-}
+        .progress-bar-fill {
+            height: 100%;
+            background: var(--gold);
+            border-radius: 10px;
+            transition: width 0.4s ease;
+        }
 
-.card-title {
-font-size: 16px;
-font-weight: 800;
-display: flex;
-align-items: center;
-gap: 8px;
-}
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 18px;
+            margin-bottom: 16px;
+        }
 
-/* Linked Accounts */
-.platform-row {
-display: flex;
-justify-content: space-between;
-align-items: center;
-padding: 12px 0;
-border-bottom: 1px solid #20232b;
-}
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
 
-.platform-row:last-child {
-border-bottom: none;
-padding-bottom: 2px;
-}
+        .card-title {
+            font-size: 16px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
 
-.btn-gold-sm {
-background: var(--gold);
-color: #0b0c0e;
-border: none;
-border-radius: 10px;
-padding: 7px 14px;
-font-size: 12px;
-font-weight: 800;
-cursor: pointer;
-}
+        /* Linked Accounts */
+        .platform-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid #20232b;
+        }
 
-.btn-dark-sm {
-background: #23262f;
-color: #fff;
-border: 1px solid #323642;
-border-radius: 10px;
-padding: 7px 14px;
-font-size: 12px;
-font-weight: 600;
-cursor: pointer;
-}
+        .platform-row:last-child {
+            border-bottom: none;
+            padding-bottom: 2px;
+        }
 
-.btn-danger-sm {
-background: rgba(239, 68, 68, 0.14);
-color: var(--red);
-border: 1px solid rgba(239, 68, 68, 0.35);
-border-radius: 10px;
-padding: 7px 12px;
-font-size: 12px;
-font-weight: 700;
-cursor: pointer;
-}
+        .btn-gold-sm {
+            background: var(--gold);
+            color: #0b0c0e;
+            border: none;
+            border-radius: 10px;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 800;
+            cursor: pointer;
+        }
 
-/* Daily Check-in */
-.streak-top {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 14px;
-}
+        .btn-dark-sm {
+            background: #23262f;
+            color: #fff;
+            border: 1px solid #323642;
+            border-radius: 10px;
+            padding: 7px 14px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
 
-.streak-dots {
-display: flex;
-gap: 6px;
-margin-top: 8px;
-}
+        .btn-danger-sm {
+            background: rgba(239, 68, 68, 0.14);
+            color: var(--red);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
 
-.streak-dot {
-width: 10px;
-height: 10px;
-border-radius: 50%;
-background: #2b2f3a;
-}
+        /* Daily Check-in */
+        .streak-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
 
-.streak-dot.active {
-background: var(--gold);
-box-shadow: 0 0 8px var(--gold);
-}
+        .streak-dots {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+        }
 
-.btn-checkin {
-width: 100%;
-background: rgba(245, 176, 39, 0.14);
-border: 1px solid rgba(245, 176, 39, 0.35);
-color: var(--gold);
-padding: 14px;
-border-radius: 14px;
-font-size: 15px;
-font-weight: 800;
-cursor: pointer;
-}
+        .streak-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #2b2f3a;
+        }
 
-.btn-checkin.claimed {
-background: #1e2128;
-border-color: #2c303a;
-color: var(--text-muted);
-cursor: default;
-}
+        .streak-dot.active {
+            background: var(--gold);
+            box-shadow: 0 0 8px var(--gold);
+        }
 
-/* Invite Card */
-.invite-card {
-background: linear-gradient(135deg, #1b1914 0%, #15171b 100%);
-border: 1px solid rgba(245, 176, 39, 0.3);
-border-radius: 20px;
-padding: 18px;
-text-align: center;
-margin-bottom: 16px;
-}
+        .btn-checkin {
+            width: 100%;
+            background: rgba(245, 176, 39, 0.14);
+            border: 1px solid rgba(245, 176, 39, 0.35);
+            color: var(--gold);
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 800;
+            cursor: pointer;
+        }
 
-.btn-gold-full {
-background: linear-gradient(135deg, #f5b027 0%, #d9910d 100%);
-color: #0b0c0e;
-border: none;
-border-radius: 14px;
-padding: 14px;
-width: 100%;
-font-weight: 800;
-font-size: 15px;
-cursor: pointer;
-box-shadow: 0 4px 15px var(--gold-glow);
-}
+        .btn-checkin.claimed {
+            background: #1e2128;
+            border-color: #2c303a;
+            color: var(--text-muted);
+            cursor: default;
+        }
 
-/* Market Page */
-.market-actions-row {
-display: flex;
-gap: 10px;
-margin-top: 14px;
-}
+        /* Invite Card */
+        .invite-card {
+            background: linear-gradient(135deg, #1b1914 0%, #15171b 100%);
+            border: 1px solid rgba(245, 176, 39, 0.3);
+            border-radius: 20px;
+            padding: 18px;
+            text-align: center;
+            margin-bottom: 16px;
+        }
 
-.market-toolbar {
-display: flex;
-justify-content: space-between;
-align-items: center;
-gap: 8px;
-margin-bottom: 14px;
-}
+        .btn-gold-full {
+            background: linear-gradient(135deg, #f5b027 0%, #d9910d 100%);
+            color: #0b0c0e;
+            border: none;
+            border-radius: 14px;
+            padding: 14px;
+            width: 100%;
+            font-weight: 800;
+            font-size: 15px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px var(--gold-glow);
+        }
 
-.segment-tabs {
-display: flex;
-background: var(--card-bg);
-border: 1px solid var(--card-border);
-border-radius: 12px;
-padding: 3px;
-flex: 1;
-}
+        /* Market Page */
+        .market-actions-row {
+            display: flex;
+            gap: 10px;
+            margin-top: 14px;
+        }
 
-.segment-btn {
-flex: 1;
-text-align: center;
-padding: 8px;
-border-radius: 9px;
-font-size: 13px;
-font-weight: 700;
-color: var(--text-muted);
-cursor: pointer;
-}
+        .market-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
 
-.segment-btn.active {
-background: #252932;
-color: #fff;
-}
+        .segment-tabs {
+            display: flex;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 3px;
+            flex: 1;
+        }
 
-.filter-tabs {
-display: flex;
-gap: 8px;
-overflow-x: auto;
-padding-bottom: 8px;
-margin-bottom: 12px;
-}
+        .segment-btn {
+            flex: 1;
+            text-align: center;
+            padding: 8px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+        }
 
-.filter-tab {
-background: var(--card-bg);
-border: 1px solid var(--card-border);
-color: var(--text-muted);
-padding: 7px 14px;
-border-radius: 20px;
-font-size: 12px;
-font-weight: 600;
-white-space: nowrap;
-cursor: pointer;
-}
+        .segment-btn.active {
+            background: #252932;
+            color: #fff;
+        }
 
-.filter-tab.active {
-background: var(--gold-soft);
-border-color: var(--gold);
-color: var(--gold);
-}
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            margin-bottom: 12px;
+        }
 
-.campaign-card {
-background: var(--card-bg);
-border: 1px solid var(--card-border);
-border-radius: 18px;
-padding: 16px;
-margin-bottom: 12px;
-}
+        .filter-tab {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            color: var(--text-muted);
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
 
-.campaign-top {
-display: flex;
-justify-content: space-between;
-align-items: flex-start;
-margin-bottom: 12px;
-}
+        .filter-tab.active {
+            background: var(--gold-soft);
+            border-color: var(--gold);
+            color: var(--gold);
+        }
 
-.reward-badge {
-text-align: left;
-color: var(--gold);
-font-weight: 900;
-font-size: 18px;
-}
+        .campaign-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 18px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
 
-/* Mining Page */
-.mining-header-bar {
-display: flex;
-justify-content: space-between;
-align-items: center;
-margin-bottom: 14px;
-}
+        .campaign-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
 
-.level-pill {
-background: #22252d;
-border: 1px solid #353945;
-padding: 5px 12px;
-border-radius: 20px;
-font-size: 12px;
-font-weight: 800;
-color: #fff;
-}
+        .reward-badge {
+            text-align: left;
+            color: var(--gold);
+            font-weight: 900;
+            font-size: 18px;
+        }
 
-.mining-hero {
-background: linear-gradient(180deg, #1b1915 0%, #131519 100%);
-border: 1px solid rgba(245, 176, 39, 0.25);
-border-radius: 24px;
-padding: 24px 18px;
-text-align: center;
-position: relative;
-overflow: hidden;
-}
+        /* Mining Page */
+        .mining-header-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
 
-.mining-chart-bg {
-position: absolute;
-bottom: 70px;
-left: 0;
-right: 0;
-height: 90px;
-background: linear-gradient(165deg, transparent 45%, rgba(245, 176, 39, 0.08) 46%, rgba(245, 176, 39, 0.02) 100%);
-border-top: 2px solid rgba(245, 176, 39, 0.35);
-transform: skewY(-8deg);
-pointer-events: none;
-}
+        .level-pill {
+            background: #22252d;
+            border: 1px solid #353945;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 800;
+            color: #fff;
+        }
 
-.mined-big-green {
-font-size: 38px;
-font-weight: 900;
-color: var(--green);
-margin: 6px 0;
-direction: ltr;
-}
+        .mining-hero {
+            background: linear-gradient(180deg, #1b1915 0%, #131519 100%);
+            border: 1px solid rgba(245, 176, 39, 0.25);
+            border-radius: 24px;
+            padding: 24px 18px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
 
-.speed-pill {
-display: inline-block;
-background: rgba(16, 185, 129, 0.14);
-color: var(--green);
-border: 1px solid rgba(16, 185, 129, 0.3);
-padding: 4px 12px;
-border-radius: 20px;
-font-size: 12px;
-font-weight: 700;
-margin-bottom: 22px;
-}
+        .mining-chart-bg {
+            position: absolute;
+            bottom: 70px;
+            left: 0;
+            right: 0;
+            height: 90px;
+            background: linear-gradient(165deg, transparent 45%, rgba(245, 176, 39, 0.08) 46%, rgba(245, 176, 39, 0.02) 100%);
+            border-top: 2px solid rgba(245, 176, 39, 0.35);
+            transform: skewY(-8deg);
+            pointer-events: none;
+        }
 
-.tg-coin-orb {
-width: 145px;
-height: 145px;
-margin: 10px auto 24px;
-border-radius: 50%;
-background: radial-gradient(circle at 35% 30%, #ffd166 0%, #f5b027 55%, #b87b08 100%);
-border: 5px solid #ffe08a;
-box-shadow: 0 0 35px rgba(245, 176, 39, 0.45), inset 0 0 18px rgba(0, 0, 0, 0.35);
-display: flex;
-align-items: center;
-justify-content: center;
-font-size: 40px;
-font-weight: 900;
-color: #4a3000;
-position: relative;
-z-index: 2;
-cursor: pointer;
-animation: pulseCoin 2.5s infinite ease-in-out;
-}
+        .mined-big-green {
+            font-size: 38px;
+            font-weight: 900;
+            color: var(--green);
+            margin: 6px 0;
+            direction: ltr;
+        }
 
-@keyframes pulseCoin {
-0%, 100% { transform: scale(1); }
-50% { transform: scale(1.04); }
-}
+        .speed-pill {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.14);
+            color: var(--green);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 22px;
+        }
 
-/* Profile Stats - 3 Columns */
-.profile-stats-grid {
-display: grid;
-grid-template-columns: repeat(3, 1fr);
-gap: 8px;
-margin-top: 16px;
-}
+        .tg-coin-orb {
+            width: 145px;
+            height: 145px;
+            margin: 10px auto 24px;
+            border-radius: 50%;
+            background: radial-gradient(circle at 35% 30%, #ffd166 0%, #f5b027 55%, #b87b08 100%);
+            border: 5px solid #ffe08a;
+            box-shadow: 0 0 35px rgba(245, 176, 39, 0.45), inset 0 0 18px rgba(0, 0, 0, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            font-weight: 900;
+            color: #4a3000;
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            animation: pulseCoin 2.5s infinite ease-in-out;
+        }
 
-.p-stat-box {
-background: #101216;
-border: 1px solid var(--card-border);
-border-radius: 14px;
-padding: 12px 6px;
-text-align: center;
-}
+        @keyframes pulseCoin {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
 
-/* Modals */
-.modal-overlay {
-display: none;
-position: fixed;
-inset: 0;
-background: rgba(0, 0, 0, 0.85);
-backdrop-filter: blur(4px);
-z-index: 250;
-align-items: center;
-justify-content: center;
-padding: 18px;
-}
+        /* Profile Stats */
+        .profile-stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 16px;
+        }
 
-.modal-box {
-background: var(--card-bg);
-border: 1px solid var(--gold);
-border-radius: 20px;
-padding: 20px;
-width: 100%;
-max-width: 400px;
-max-height: 88vh;
-overflow-y: auto;
-}
+        .p-stat-box {
+            background: #101216;
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+        }
 
-.code-badge {
-background: #0b0c0e;
-border: 1px dashed var(--gold);
-color: var(--gold);
-padding: 11px;
-border-radius: 12px;
-text-align: center;
-font-family: monospace;
-font-size: 16px;
-font-weight: bold;
-margin: 10px 0;
-cursor: pointer;
-}
+        /* Modals */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(4px);
+            z-index: 250;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+        }
 
-.admin-notice-box {
-background: rgba(245, 176, 39, 0.1);
-border: 1px solid rgba(245, 176, 39, 0.35);
-border-radius: 12px;
-padding: 10px 12px;
-margin-bottom: 12px;
-font-size: 12px;
-line-height: 1.5;
-color: #f3f4f6;
-}
+        .modal-box {
+            background: var(--card-bg);
+            border: 1px solid var(--gold);
+            border-radius: 20px;
+            padding: 20px;
+            width: 100%;
+            max-width: 400px;
+            max-height: 88vh;
+            overflow-y: auto;
+        }
 
-.input-field, .select-field {
-width: 100%;
-background: #0b0c0e;
-border: 1px solid var(--card-border);
-color: #fff;
-padding: 12px;
-border-radius: 12px;
-margin: 6px 0 14px;
-font-size: 14px;
-}
+        .code-badge {
+            background: #0b0c0e;
+            border: 1px dashed var(--gold);
+            color: var(--gold);
+            padding: 11px;
+            border-radius: 12px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 0;
+            cursor: pointer;
+        }
 
-.input-label {
-font-size: 12px;
-color: var(--text-muted);
-display: block;
-margin-top: 4px;
-}
+        .input-field, .select-field {
+            width: 100%;
+            background: #0b0c0e;
+            border: 1px solid var(--card-border);
+            color: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            margin: 6px 0 14px;
+            font-size: 14px;
+        }
 
-/* Bottom Nav */
-.bottom-nav {
-position: fixed;
-bottom: 0;
-left: 0;
-right: 0;
-background: #121418;
-border-top: 1px solid var(--card-border);
-display: flex;
-justify-content: space-around;
-padding: 10px 0;
-z-index: 150;
-}
+        .input-label {
+            font-size: 12px;
+            color: var(--text-muted);
+            display: block;
+            margin-top: 4px;
+        }
 
-.nav-item {
-display: flex;
-flex-direction: column;
-align-items: center;
-gap: 4px;
-color: var(--text-muted);
-font-size: 12px;
-cursor: pointer;
-width: 25%;
-}
+        /* Bottom Nav */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: #121418;
+            border-top: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            z-index: 150;
+        }
 
-.nav-item.active {
-color: var(--gold);
-font-weight: bold;
-}
-</style>
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: var(--text-muted);
+            font-size: 12px;
+            cursor: pointer;
+            width: 25%;
+        }
+
+        .nav-item.active {
+            color: var(--gold);
+            font-weight: bold;
+        }
+    </style>
 </head>
 <body>
 
-<!-- ==================== 1. الصفحة الرئيسية ==================== -->
-<div id="page-home" class="page active">
-<div class="top-welcome">
-<div>
-<div class="brand-subtitle">GO TASK 🚀</div>
-<div class="welcome-name"><span data-i18n="hello">أهلاً يا</span> <span id="welcomeUserName">User</span></div>
-</div>
-<div class="avatar-hex" id="avatarInitial">U</div>
-</div>
-
-<!-- 1. الرصيد TG coins -->
-<div class="hero-balance-card">
-<div class="hero-top-row">
-<div class="balance-label" data-i18n="tg_balance">رصيد TG coins 👁️</div>
-<div class="tier-badge" data-i18n="tier_stone">حجري</div>
-</div>
-<div class="hero-amount"><span id="heroBalance">0.000</span> <span class="unit">TG</span></div>
-<div class="hero-tagline" data-i18n="collect_and_create">اجمع العملات وأنشئ المهام 🚀</div>
-</div>
-
-<!-- 2. الحسابات المرتبطة -->
-<div class="card">
-<div class="card-header">
-<div class="card-title" data-i18n="linked_accounts">🔗 الحسابات المرتبطة</div>
-<span style="font-size: 11px; color: var(--text-muted);" data-i18n="bio_verify">التحقق عبر البايو</span>
-</div>
-<div id="homeSocialList"></div>
-</div>
-
-<!-- 3. تسجيل الدخول اليومي -->
-<div class="card">
-<div class="streak-top">
-<div>
-<div class="card-title" style="margin-bottom: 2px;">🔥 <span data-i18n="streak">سلسلة</span> <span id="streakDays">1</span> <span data-i18n="day">يوم</span></div>
-<div style="font-size: 12px; color: var(--text-muted);" id="streakSubText">باقي 6 أيام على مكافأة +50</div>
-<div class="streak-dots" id="streakDotsContainer">
-<div class="streak-dot active"></div>
-<div class="streak-dot"></div>
-<div class="streak-dot"></div>
-<div class="streak-dot"></div>
-<div class="streak-dot"></div>
-<div class="streak-dot"></div>
-<div class="streak-dot"></div>
-</div>
-</div>
-<div style="text-align: left;">
-<div style="font-size: 11px; color: var(--text-muted);" data-i18n="today_reward">مكافأة اليوم</div>
-<div style="font-size: 20px; font-weight: 900; color: var(--gold);">+5.000</div>
-</div>
-</div>
-<button class="btn-checkin" id="dailyCheckinBtn" onclick="claimDailyCheckin()" data-i18n="checkin_btn">⚡ تسجيل الحضور اليومي</button>
-</div>
-
-<!-- 4. دعوة الأصدقاء (آخر الصفحة) -->
-<div class="invite-card">
-<div style="font-size: 16px; font-weight: 800; margin-bottom: 6px;" data-i18n="invite_title">🎁 ادعُ أصدقاءك واكسب 10 TG لكل صديق</div>
-<p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
-<span data-i18n="invited_count">عدد المدعوين الحاليين:</span> <strong class="refCountDisplay" style="color: var(--gold);">0</strong>
-</p>
-<div style="display: flex; gap: 10px;">
-<button class="btn-gold-full" style="flex: 3;" onclick="shareReferral()" data-i18n="invite_btn">👥 دعوة الأصدقاء</button>
-<button class="btn-dark-sm" style="flex: 1; border-radius: 14px;" onclick="copyReferral()" data-i18n="copy_btn">نسخ 📋</button>
-</div>
-</div>
-</div>
-
-<!-- ==================== 2. صفحة السوق ==================== -->
-<div id="page-market" class="page">
-<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-<h2 style="font-size: 22px; font-weight: 900;" data-i18n="nav_market">السوق</h2>
-</div>
-
-<!-- بطاقة الرصيد القابل للإنفاق -->
-<div class="hero-balance-card" style="padding: 18px;">
-<div class="balance-label" data-i18n="spendable_balance">الرصيد القابل للإنفاق 👁️</div>
-<div class="hero-amount" style="font-size: 34px; margin: 6px 0 12px;"><span id="marketBalance">0.000</span> <span class="unit">TG</span></div>
-<div class="market-actions-row">
-<button class="btn-dark-sm" style="flex: 1; padding: 10px;" onclick="showDepositInfo()" data-i18n="deposit_btn">+ شحن</button>
-<button class="btn-dark-sm" style="flex: 1; padding: 10px;" onclick="showWithdrawUnavailable()" data-i18n="withdraw_btn">سحب</button>
-</div>
-</div>
-
-<!-- شريط التحكم: اكسب / مهامي / + إنشاء / تحديث -->
-<div class="market-toolbar">
-<div class="segment-tabs">
-<div class="segment-btn active" id="tabEarn" onclick="switchMarketTab('earn')" data-i18n="earn_tab">اكسب</div>
-<div class="segment-btn" id="tabMyTasks" onclick="switchMarketTab('mine')" data-i18n="my_tasks_tab">مهامي</div>
-</div>
-<button class="btn-dark-sm" style="padding: 10px 12px;" onclick="refreshCampaigns()">🔄</button>
-<button class="btn-gold-sm" style="padding: 10px 14px; font-size: 13px;" onclick="openCreateCampaignModal()" data-i18n="create_btn">+ إنشاء</button>
-</div>
-
-<!-- فلاتر المنصات -->
-<div class="filter-tabs">
-<div class="filter-tab active" onclick="filterMarketPlatform('ALL', this)" data-i18n="filter_all">الكل</div>
-<div class="filter-tab" onclick="filterMarketPlatform('Telegram', this)">Telegram</div>
-<div class="filter-tab" onclick="filterMarketPlatform('X', this)">X</div>
-<div class="filter-tab" onclick="filterMarketPlatform('Facebook', this)">Facebook</div>
-<div class="filter-tab" onclick="filterMarketPlatform('TikTok', this)">TikTok</div>
-<div class="filter-tab" onclick="filterMarketPlatform('YouTube', this)">YouTube</div>
-</div>
-
-<!-- حاوية الحملات -->
-<div id="marketCampaignsContainer"></div>
-</div>
-
-<!-- ==================== 3. صفحة التعدين ==================== -->
-<div id="page-mining" class="page">
-<div class="mining-header-bar">
-<div class="level-pill">لفل <span id="miningLevel">1</span></div>
-<div style="font-weight: 800; font-size: 16px;" id="miningUserName">User</div>
-</div>
-
-<div class="mining-hero">
-<div style="font-size: 12px; color: var(--text-muted);" data-i18n="assets_label">الأصول</div>
-<div style="font-size: 18px; font-weight: 800; margin-top: 2px;">
-<span id="miningBaseBalance">0.000</span> <span style="color: var(--gold);">TG</span>
-</div>
-
-<div class="mined-big-green">+<span id="minedAmount">0.000</span></div>
-<div class="speed-pill">0.68 GH/s • 0.72 TG/ساعة</div>
-
-<div class="mining-chart-bg"></div>
-
-<div class="tg-coin-orb" onclick="boostTap()">TG</div>
-
-<p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px; position: relative; z-index: 2;" data-i18n="mining_hint">
-التعدين السحابي نشط. اجمع عملات TG إلى رصيدك الأساسي.
-</p>
-
-<button class="btn-gold-full" style="position: relative; z-index: 2;" onclick="claimMining()" data-i18n="collect_btn">اجمع</button>
-</div>
-</div>
-
-<!-- ==================== 4. صفحة حسابي ==================== -->
-<div id="page-profile" class="page">
-<div class="card" style="text-align: center;">
-<div class="avatar-hex" id="profileAvatarHex" style="width: 64px; height: 64px; font-size: 28px; margin: 0 auto 10px;">U</div>
-<div id="profileFullName" style="font-size: 19px; font-weight: 800;">User</div>
-<div id="profileUsername" style="font-size: 14px; color: var(--gold); direction: ltr; margin-top: 3px;">@username</div>
-
-<div class="profile-stats-grid">
-<div class="p-stat-box">
-<div id="profileBalance" style="font-size: 17px; font-weight: 800; color: var(--gold);">0.000</div>
-<div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">TG coins</div>
-</div>
-<div class="p-stat-box">
-<div id="profileCompletedTasks" style="font-size: 17px; font-weight: 800; color: var(--green);">0</div>
-<div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;" data-i18n="completed_tasks">المهام المنجزة</div>
-</div>
-<div class="p-stat-box">
-<div id="profileStreakDays" style="font-size: 17px; font-weight: 800; color: #f97316;">🔥 1</div>
-<div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;" data-i18n="daily_streak">السلسلة اليومية</div>
-</div>
-</div>
-</div>
-
-<!-- 1. المنصات للربط -->
-<div class="card">
-<div class="card-header">
-<div class="card-title" data-i18n="linked_accounts">🔗 الحسابات المرتبطة</div>
-</div>
-<div id="profileSocialList"></div>
-</div>
-
-<!-- 2. إعدادات اللغة -->
-<div class="card">
-<div class="card-header">
-<div class="card-title" data-i18n="language_title">🌐 اللغة</div>
-</div>
-<p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;" data-i18n="language_desc">
-اختر لغة عرض واجهة التطبيق المناسبة لك:
-</p>
-<select id="languageSelector" class="select-field" style="margin-bottom: 0;" onchange="changeLanguage(this.value)">
-<option value="auto">Auto (Telegram)</option>
-<option value="ar">العربية (Arabic)</option>
-<option value="en">English</option>
-</select>
-</div>
-
-<!-- 3. دعوة الأصدقاء مرة أخرى -->
-<div class="invite-card">
-<div style="font-size: 16px; font-weight: 800; margin-bottom: 6px;" data-i18n="invite_title">🎁 ادعُ أصدقاءك واكسب 10 TG لكل صديق</div>
-<p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
-<span data-i18n="invited_count">عدد المدعوين الحاليين:</span> <strong class="refCountDisplay" style="color: var(--gold);">0</strong>
-</p>
-<div style="display: flex; gap: 10px;">
-<button class="btn-gold-full" style="flex: 3;" onclick="shareReferral()" data-i18n="invite_btn">👥 دعوة الأصدقاء</button>
-<button class="btn-dark-sm" style="flex: 1; border-radius: 14px;" onclick="copyReferral()" data-i18n="copy_btn">نسخ 📋</button>
-</div>
-</div>
-</div>
-
-<!-- ==================== نافذة التحقق من البايو ==================== -->
-<div class="modal-overlay" id="verifyModal">
-<div class="modal-box">
-<h3 id="modalPlatformTitle" style="margin-bottom: 8px; color: var(--gold);">ربط الحساب</h3>
-<p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
-1. انسخ كود التحقق وضعه في <strong>البايو (Bio)</strong> الخاص بحسابك:
-</p>
-<div class="code-badge" id="bioVerifyCode" onclick="copyBioCode()">GT-0000</div>
-<label class="input-label">2. أدخل اسم المستخدم (Username) الصحيح لحسابك:</label>
-<input type="text" id="socialUsernameInput" class="input-field" style="direction: ltr;" placeholder="@username">
-<div style="display: flex; gap: 10px;">
-<button class="btn-gold-full" style="padding: 11px;" id="confirmVerifyBtn" onclick="submitSocialVerification()">تحقق وربط ✅</button>
-<button class="btn-dark-sm" onclick="closeVerifyModal()">إلغاء</button>
-</div>
-</div>
-</div>
-
-<!-- ==================== نافذة إنشاء حملة جديدة في السوق ==================== -->
-<div class="modal-overlay" id="createCampaignModal">
-<div class="modal-box">
-<h3 style="margin-bottom: 12px; color: var(--gold);">➕ إنشاء حملة / مهمة جديدة</h3>
-
-<label class="input-label">اختر المنصة:</label>
-<select id="campPlatform" class="select-field" onchange="updateCampaignActionOptions()">
-<option value="Telegram">Telegram</option>
-<option value="X">X</option>
-<option value="Facebook">Facebook</option>
-<option value="TikTok">TikTok</option>
-<option value="YouTube">YouTube</option>
-</select>
-
-<label class="input-label">نوع المهمة:</label>
-<select id="campActionType" class="select-field" onchange="toggleBotAdminNotice()"></select>
-
-<div id="botAdminRequiredBox" class="admin-notice-box" style="display: none;">
-⚠️ <strong>شرط إشراف إلزامي:</strong> يجب رفع البوت <strong style="color: var(--gold); direction: ltr; display: inline-block;">@TaskMineTMBot</strong> مشرفاً (Admin) في القناة أو المجموعة قبل النشر للتحقق التلقائي من المنضمين ورصد المغادرين.
-</div>
-
-<label class="input-label">عنوان المهمة (يظهر للمستخدمين):</label>
-<input type="text" id="campTitle" class="input-field" placeholder="مثال: اشترك في قناتنا الرسمية">
-
-<label class="input-label" id="campUrlLabel">رابط القناة أو البوت:</label>
-<input type="url" id="campUrl" class="input-field" style="direction: ltr;" placeholder="https://t.me/...">
-
-<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-<div>
-<label class="input-label">عدد المنفذين:</label>
-<input type="number" id="campCount" class="input-field" value="10" min="1" oninput="calcCampaignCost()">
-</div>
-<div>
-<label class="input-label">المكافأة لكل شخص (الحد الأدنى 5 TG):</label>
-<input type="number" id="campReward" class="input-field" value="5" min="5" step="0.5" oninput="calcCampaignCost()">
-</div>
-</div>
-
-<div style="background: #0b0c0e; padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
-<span style="font-size: 13px; color: var(--text-muted);">التكلفة الإجمالية:</span>
-<strong style="color: var(--gold); font-size: 16px;"><span id="campTotalCost">50.000</span> TG</strong>
-</div>
-
-<div style="display: flex; gap: 10px;">
-<button class="btn-gold-full" style="padding: 12px;" id="submitCampBtn" onclick="submitNewCampaign()">نشر المهمة 🚀</button>
-<button class="btn-dark-sm" onclick="closeCreateCampaignModal()">إلغاء</button>
-</div>
-</div>
-</div>
-
-<!-- ==================== شريط التنقل السفلي ==================== -->
-<div class="bottom-nav">
-<div class="nav-item" onclick="switchPage('profile', this)">
-<span style="font-size: 20px;">👤</span>
-<span data-i18n="nav_profile">حسابي</span>
-</div>
-<div class="nav-item" onclick="switchPage('mining', this)">
-<span style="font-size: 20px;">✦</span>
-<span data-i18n="nav_mining">التعدين</span>
-</div>
-<div class="nav-item" onclick="switchPage('market', this)">
-<span style="font-size: 20px;">🏪</span>
-<span data-i18n="nav_market">السوق</span>
-</div>
-<div class="nav-item active" onclick="switchPage('home', this)">
-<span style="font-size: 20px;">🏠</span>
-<span data-i18n="nav_home">الرئيسية</span>
-</div>
-</div>
-
-<script>
-const tg = window.Telegram.WebApp;
-tg.expand();
-
-// ================= إعدادات البوت والمنصة =================
-let BOT_USERNAME = "TaskMineTMBot";
-const WEBHOOK_URL = "https://api.bots.business/v1/bots/3015696/new-webhook?&command=%2Fwebhook&public_user_token=c039ff21ba890bb852e215afd1902ed4&user_id=57753671";
-const TEST_ADMIN_UID = 8052667357;
-const MIN_CAMPAIGN_REWARD = 5.0;
-const REFERRAL_REWARD = 10.0;
-const DAY_MS = 24 * 60 * 60 * 1000;
-// ========================================================
-
-// جلب بيانات المستخدم تلقائياً
-const tgUser = tg.initDataUnsafe?.user || { id: 0, first_name: "زائر", username: "" };
-const startParam = tg.initDataUnsafe?.start_param || "";
-const isTestAdmin = Number(tgUser.id) === TEST_ADMIN_UID;
-const tgHandle = tgUser.username ? @${tgUser.username}:ID: ${tgUser.id};
-
-const STORAGE_KEY = gotask_state_${tgUser.id || "guest"}`;
-
-// الرصيد الابتدائي
-let balance = isTestAdmin ? 500.000 : 0.000;
-let mined = 0.000;
-let completedTasksCount = 0;
-let referralsCount = 0;
-let streakDays = 1;
-let lastCheckinTime = 0;
-let selectedPlatform = "";
-
-const socialPlatforms = ["X", "Facebook", "TikTok", "YouTube"];
-let linkedAccounts = {};
-
-let campaigns = [];
-let currentMarketTab = "earn";
-let currentMarketFilter = "ALL";
-
-// تحديث الأسماء والبيانات التلقائية في الواجهة
-const firstName = tgUser.first_name || "User";
-const firstChar = firstName.charAt(0).toUpperCase();
-document.getElementById("welcomeUserName").innerText = firstName;
-document.getElementById("miningUserName").innerText = firstName;
-document.getElementById("profileFullName").innerText = firstName;
-document.getElementById("avatarInitial").innerText = firstChar;
-document.getElementById("profileAvatarHex").innerText = firstChar;
-document.getElementById("profileUsername").innerText = tgHandle;
-
-const userBioCode = GT-${String(tgUser.id || "10000").slice(-5)}`;
-document.getElementById("bioVerifyCode").innerText = userBioCode;
-
-function saveLocalState() {
-try {
-localStorage.setItem(STORAGE_KEY, JSON.stringify({
-balance,
-completedTasksCount,
-referralsCount,
-streakDays,
-lastCheckinTime,
-linkedAccounts
-}));
-} catch (e) {}
-}
-
-function loadLocalState() {
-try {
-const raw = localStorage.getItem(STORAGE_KEY);
-if (!raw) return;
-const data = JSON.parse(raw);
-if (typeof data.balance === "number") balance = data.balance;
-if (typeof data.completedTasksCount === "number") completedTasksCount = data.completedTasksCount;
-if (typeof data.referralsCount === "number") referralsCount = data.referralsCount;
-if (typeof data.streakDays === "number" && data.streakDays >= 1) streakDays = data.streakDays;
-if (typeof data.lastCheckinTime === "number") lastCheckinTime = data.lastCheckinTime;
-if (data.linkedAccounts && typeof data.linkedAccounts === "object") linkedAccounts = data.linkedAccounts;
-} catch (e) {}
-}
-
-function getInviteUrl() {
-return https://t.me/${BOT_USERNAME}?start=${tgUser.id};
-}
-
-function updateStreakUI() {
-document.getElementById("streakDays").innerText = streakDays;
-document.getElementById("profileStreakDays").innerText = 🔥 ${streakDays}; const cycleDay = ((streakDays - 1) % 7) + 1; const daysLeft = 7 - cycleDay; document.getElementById("streakSubText").innerText = daysLeft === 0 ? "مكافأة اليوم السابع +50 جاهزة!" :باقي ${daysLeft} أيام على مكافأة +50;
-
-const dots = document.querySelectorAll("#streakDotsContainer .streak-dot");
-dots.forEach((dot, idx) => {
-dot.classList.toggle("active", idx < cycleDay);
-});
-}
-
-function updateAllBalances() {
-const bStr = balance.toFixed(3);
-document.getElementById("heroBalance").innerText = bStr;
-document.getElementById("marketBalance").innerText = bStr;
-document.getElementById("miningBaseBalance").innerText = bStr;
-document.getElementById("profileBalance").innerText = bStr;
-document.getElementById("minedAmount").innerText = mined.toFixed(3);
-document.getElementById("profileCompletedTasks").innerText = completedTasksCount;
-
-document.querySelectorAll(".refCountDisplay").forEach(el => el.innerText = referralsCount);
-
-const level = Math.floor(balance / 100) + 1;
-document.getElementById("miningLevel").innerText = level;
-updateStreakUI();
-}
-
-function switchPage(pageId, navEl) {
-document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-document.getElementById(page-${pageId}`).classList.add("active");
-navEl.classList.add("active");
-}
-
-// ==================== 1. الحسابات المرتبطة + التحقق الفعلي من البايو ====================
-function renderSocialLists() {
-const lists = [document.getElementById("homeSocialList"), document.getElementById("profileSocialList")];
-lists.forEach(container => {
-if (!container) return;
-let html = &lt;div class="platform-row"&gt; &lt;div&gt; &lt;div style="font-weight: 700; font-size: 14px;"&gt;Telegram&lt;/div&gt; &lt;span style="color: var(--green); font-size: 12px;"&gt;✅ مرتبط تلقائياً (${tgHandle})</span>
-</div>
-<span style="color: var(--green); font-size: 12px; font-weight: 700;">مفعّل</span>
-</div>
-`;
-
-socialPlatforms.forEach(plat => {
-const linkedUser = linkedAccounts[plat];
-const statusHtml = linkedUser
-? <span style="color: var(--green); font-size: 12px;"&gt;✅ مرتبط (${linkedUser})</span>:<span style="color: var(--text-muted); font-size: 12px;">غير مرتبط</span>; const btnHtml = linkedUser ?<button class="btn-danger-sm" onclick="unlinkSocial('${plat}')"&gt;إلغاء الربط&lt;/button>
-: <button class="btn-gold-sm" onclick="openVerifyModal('${plat}')">اربط</button>`;
-
-html += &lt;div class="platform-row"&gt; &lt;div&gt; &lt;div style="font-weight: 700; font-size: 14px;"&gt;${plat}</div>
-{btnHtml}
-</div>
-`;
-});
-container.innerHTML = html;
-});
-}
-
-function openVerifyModal(plat) {
-selectedPlatform = plat;
-document.getElementById("modalPlatformTitle").innerText = ربط وتأكيد حساب ${plat}`;
-document.getElementById("socialUsernameInput").value = "";
-document.getElementById("verifyModal").style.display = "flex";
-}
-
-function closeVerifyModal() {
-document.getElementById("verifyModal").style.display = "none";
-}
-
-function copyBioCode() {
-navigator.clipboard.writeText(userBioCode);
-tg.showAlert(تم نسخ الكود:${userBioCode}`);
-}
-
-function buildProfileUrl(platform, cleanUser) {
-switch (platform) {
-case "X": return https://x.com/${cleanUser}; case "Facebook": returnhttps://www.facebook.com/${cleanUser};
-case "TikTok": return https://www.tiktok.com/@${cleanUser}; case "YouTube": returnhttps://www.youtube.com/@${cleanUser};
-default: return "";
-}
-}
-
-async function checkBioDirectly(platform, cleanUser, expectedCode) {
-const targetUrl = buildProfileUrl(platform, cleanUser);
-if (!targetUrl) return false;
-
-const codeUpper = expectedCode.toUpperCase();
-
-// 1. المحاولة الأولى عبر r.jina.ai
-try {
-const jinaRes = await fetch(https://r.jina.ai/${targetUrl}`, {
-headers: { "Accept": "text/plain" }
-});
-if (jinaRes.ok) {
-const jinaText = await jinaRes.text();
-if (jinaText && jinaText.toUpperCase().includes(codeUpper)) {
-return true;
-}
-}
-} catch (e) {}
-
-// 2. المحاولة الثانية عبر allorigins
-try {
-const aoRes = await fetch(https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`);
-if (aoRes.ok) {
-const aoJson = await aoRes.json();
-const contents = aoJson?.contents || "";
-if (contents && contents.toUpperCase().includes(codeUpper)) {
-return true;
-}
-}
-} catch (e) {}
-
-return false;
-}
-
-async function submitSocialVerification() {
-const rawVal = document.getElementById("socialUsernameInput").value.trim();
-const cleanUser = rawVal.replace(/^@/, "");
-const validRegex = /^[a-zA-Z0-9._]{3,32}$`/;
-
-if (!validRegex.test(cleanUser)) {
-tg.showAlert("⚠️ اسم المستخدم غير صالح! أدخل يوزر حقيقي (أحرف إنجليزية وأرقام فقط).");
-return;
-}
-
-const btn = document.getElementById("confirmVerifyBtn");
-btn.innerText = "جاري فحص البايو فعلياً...";
-btn.disabled = true;
-
-// الفحص الفعلي للبايو عبر r.jina.ai + allorigins
-let isVerified = await checkBioDirectly(selectedPlatform, cleanUser, userBioCode);
-
-// إبلاغ المنصة (وإذا لم يُوجد محلياً نتحقق إن كانت المنصة تؤكده)
-const res = await sendToPlatform({
-action: "verify_social",
-platform: selectedPlatform,
-target_username: @${cleanUser}`,
-expected_code: userBioCode,
-client_verified: isVerified
-});
-
-if (!isVerified && res && res.verified === true) {
-isVerified = true;
-}
-
-btn.innerText = "تحقق وربط ✅";
-btn.disabled = false;
-
-if (isVerified) {
-linkedAccounts[selectedPlatform] = @${cleanUser}; saveLocalState(); renderSocialLists(); renderMarketCampaigns(); closeVerifyModal(); tg.showAlert(تم التحقق من البايو وربط حساب ${selectedPlatform} بنجاح! ✅);
-} else {
-tg.showAlert(❌ فشل التحقق الفعلي! لم يتم العثور على الكود (${userBioCode}) في بايو حساب @${cleanUser}. تأكد أن الحساب عام وأن الكود مكتوب في البايو ثم أعد المحاولة.);
-}
-}
-
-async function unlinkSocial(plat) {
-delete linkedAccounts[plat];
-saveLocalState();
-renderSocialLists();
-renderMarketCampaigns();
-await sendToPlatform({ action: "unlink_social", platform: plat });
-tg.showAlert(تم إلغاء ربط حساب ${plat}`);
-}
-
-// ==================== 2. تسجيل الحضور اليومي (مؤقت 24 ساعة بالضبط) ====================
-function formatRemainingTime(ms) {
-const totalSec = Math.max(0, Math.ceil(ms / 1000));
-const hrs = String(Math.floor(totalSec / 3600)).padStart(2, "0");
-const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-const secs = String(totalSec % 60).padStart(2, "0");
-return ``${hrs}:{secs}`;
-}
-
-function refreshDailyCheckinTimer() {
-const btn = document.getElementById("dailyCheckinBtn");
-if (!btn) return;
-
-if (!lastCheckinTime) {
-btn.innerText = "⚡ تسجيل الحضور اليومي";
-btn.classList.remove("claimed");
-btn.disabled = false;
-return;
-}
-
-const elapsed = Date.now() - lastCheckinTime;
-if (elapsed >= DAY_MS) {
-btn.innerText = "⚡ تسجيل الحضور اليومي";
-btn.classList.remove("claimed");
-btn.disabled = false;
-} else {
-const leftStr = formatRemainingTime(DAY_MS - elapsed);
-btn.innerText = ⏳ متاح بعد ${leftStr}`;
-btn.classList.add("claimed");
-}
-}
-
-setInterval(refreshDailyCheckinTimer, 1000);
-
-function claimDailyCheckin() {
-const now = Date.now();
-if (lastCheckinTime && (now - lastCheckinTime) < DAY_MS) {
-const leftStr = formatRemainingTime(DAY_MS - (now - lastCheckinTime));
-tg.showAlert(⏳ يمكنك استلام المكافأة اليومية مرة كل 24 ساعة بالضبط.\nالوقت المتبقي:${leftStr}`);
-return;
-}
-
-// إذا مر أكثر من 48 ساعة تعود السلسلة إلى 1، وإلا تزيد يوماً
-if (lastCheckinTime && (now - lastCheckinTime) > (DAY_MS * 2)) {
-streakDays = 1;
-} else if (lastCheckinTime) {
-streakDays += 1;
-} else {
-streakDays = 1;
-}
-
-lastCheckinTime = now;
-const bonus = (streakDays % 7 === 0) ? 50.000 : 5.000;
-balance += bonus;
-
-saveLocalState();
-updateAllBalances();
-refreshDailyCheckinTimer();
-
-sendToPlatform({
-action: "daily_checkin",
-streak_days: streakDays,
-last_checkin_time: lastCheckinTime,
-reward: bonus
-});
-tg.showAlert(🎉 تم تسجيل حضورك اليومي وإضافة +${bonus.toFixed(3)} TG coins!`);
-}
-
-// ==================== 3. دعوة الأصدقاء (10 عملات TG لكل صديق) ====================
-function shareReferral() {
-if (BOT_USERNAME === "YourBotUsername") {
-tg.showAlert("⚠️ يرجى ضبط يوزر البوت أولاً في الإعدادات أو عبر المنصة.");
-return;
-}
-const text = encodeURIComponent("انضم معي في GO TASK 🚀 واجمع عملات TG coins مجاناً!");
-const url = encodeURIComponent(getInviteUrl());
-tg.openTelegramLink(https://t.me/share/url?url=${url}&text=${text});
-}
-
-function copyReferral() {
-navigator.clipboard.writeText(getInviteUrl());
-tg.showAlert("تم نسخ رابط الدعوة الخاص بك ✅ (10 TG مقابل كل صديق)");
-}
-
-// ==================== 4. السوق وإنشاء الحملات ====================
-function showWithdrawUnavailable() {
-tg.showAlert("⏳ السحب غير متاح الآن.. استمر في جمع عملات TG coins ومضاعفة رصيدك استعداداً لفتح السحب قريباً! 🚀");
-}
-
-function showDepositInfo() {
-tg.showAlert("💡 يمكنك استخدام رصيدك الحالي في إنشاء الحملات مباشرة، أو شحن رصيد إضافي عبر البوت وإدارة Bots.Business.");
-}
-
-function switchMarketTab(tab) {
-currentMarketTab = tab;
-document.getElementById("tabEarn").classList.toggle("active", tab === "earn");
-document.getElementById("tabMyTasks").classList.toggle("active", tab === "mine");
-renderMarketCampaigns();
-}
-
-function filterMarketPlatform(plat, el) {
-currentMarketFilter = plat;
-document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
-el.classList.add("active");
-renderMarketCampaigns();
-}
-
-const platformActionOptions = {
-Telegram: [
-{ val: "tg_channel", label: "اشتراك في قناة تيليجرام (إشراف البوت إلزامي)", placeholder: "https://t.me/channel", requiresBotAdmin: true },
-{ val: "tg_group", label: "انضمام إلى مجموعة تيليجرام (إشراف البوت إلزامي)", placeholder: "https://t.me/group", requiresBotAdmin: true },
-{ val: "tg_bot", label: "تشغيل بوت تيليجرام", placeholder: "https://t.me/my_bot", requiresBotAdmin: false }
- ],
-X: [
-{ val: "x_follow", label: "متابعة حساب على X", placeholder: "https://x.com/username" },
-{ val: "x_repost", label: "إعادة نشر تغريدة (Repost)", placeholder: "https://x.com/user/status/..." },
-{ val: "x_like", label: "إعجاب بتغريدة (Like)", placeholder: "https://x.com/user/status/..." },
-{ val: "x_comment", label: "التعليق على منشور في X", placeholder: "https://x.com/user/status/..." }
- ],
-Facebook: [
-{ val: "fb_page", label: "متابعة صفحة فيسبوك", placeholder: "https://facebook.com/page" },
-{ val: "fb_like", label: "إعجاب بمنشور فيسبوك", placeholder: "https://facebook.com/..." },
-{ val: "fb_comment", label: "التعليق على منشور فيسبوك", placeholder: "https://facebook.com/..." }
- ],
-TikTok: [
-{ val: "tt_follow", label: "متابعة حساب تيك توك", placeholder: "https://tiktok.com/@username" },
-{ val: "tt_like", label: "إعجاب بفيديو تيك توك", placeholder: "https://tiktok.com/@user/video/..." },
-{ val: "tt_comment", label: "التعليق على فيديو تيك توك", placeholder: "https://tiktok.com/@user/video/..." }
- ],
-YouTube: [
-{ val: "yt_sub", label: "اشتراك في قناة يوتيوب", placeholder: "https://youtube.com/@channel" },
-{ val: "yt_like", label: "مشاهدة وإعجاب بفيديو", placeholder: "https://youtu.be/..." },
-{ val: "yt_comment", label: "التعليق على فيديو يوتيوب", placeholder: "https://youtu.be/..." }
- ]
-};
-
-function toggleBotAdminNotice() {
-const plat = document.getElementById("campPlatform").value;
-const actionVal = document.getElementById("campActionType").value;
-const noticeBox = document.getElementById("botAdminRequiredBox");
-const isChannelOrGroup = plat === "Telegram" && (actionVal === "tg_channel" || actionVal === "tg_group");
-noticeBox.style.display = isChannelOrGroup ? "block" : "none";
-}
-
-function updateCampaignActionOptions() {
-const plat = document.getElementById("campPlatform").value;
-const actionSelect = document.getElementById("campActionType");
-const urlInput = document.getElementById("campUrl");
-const options = platformActionOptions[plat] || [];
-
-actionSelect.innerHTML = options.map(o => <option value="${o.val}">${o.label}&lt;/option>).join("");
-if (options[0]) urlInput.placeholder = options[0].placeholder;
-toggleBotAdminNotice();
-}
-
-function calcCampaignCost() {
-const count = Math.max(0, Number(document.getElementById("campCount").value) || 0);
-const reward = Math.max(0, Number(document.getElementById("campReward").value) || 0);
-document.getElementById("campTotalCost").innerText = (count * reward).toFixed(3);
-}
-
-function openCreateCampaignModal() {
-updateCampaignActionOptions();
-calcCampaignCost();
-document.getElementById("createCampaignModal").style.display = "flex";
-}
-
-function closeCreateCampaignModal() {
-document.getElementById("createCampaignModal").style.display = "none";
-}
-
-async function submitNewCampaign() {
-const platform = document.getElementById("campPlatform").value;
-const actionType = document.getElementById("campActionType").value;
-const title = document.getElementById("campTitle").value.trim();
-const url = document.getElementById("campUrl").value.trim();
-const count = parseInt(document.getElementById("campCount").value, 10);
-const reward = parseFloat(document.getElementById("campReward").value);
-const totalCost = count * reward;
-
-if (!title || !url || count < 1 || isNaN(reward)) {
-tg.showAlert("⚠️ يرجى ملء جميع الحقول بشكل صحيح.");
-return;
-}
-
-if (reward < MIN_CAMPAIGN_REWARD) {
-tg.showAlert(⚠️ الحد الأدنى للمكافأة في السوق هو${MIN_CAMPAIGN_REWARD} عملات TG لكل منفذ.`);
-return;
-}
-
-if (balance < totalCost) {
-tg.showAlert(⚠️ رصيدك غير كافٍ! التكلفة ${totalCost.toFixed(3)} TG ورصيدك الحالي ${balance.toFixed(3)} TG.);
-return;
-}
-
-const requiresBotAdmin = platform === "Telegram" && (actionType === "tg_channel" || actionType === "tg_group");
-
-const btn = document.getElementById("submitCampBtn");
-btn.innerText = requiresBotAdmin ? "جاري التحقق من إشراف البوت..." : "جاري النشر...";
-btn.disabled = true;
-
-const newCamp = {
-id: "camp_" + Date.now(),
-owner_id: tgUser.id,
-platform,
-action_type: actionType,
-title,
-url,
-remaining: count,
-total: count,
-reward,
-requires_bot_admin: requiresBotAdmin,
-required_bot: "@TaskMineTMBot",
-done: false
-};
-
-const res = await sendToPlatform({
-action: "create_campaign",
-campaign: newCamp,
-cost: totalCost,
-check_bot_admin: requiresBotAdmin,
-bot_username: "TaskMineTMBot"
-});
-
-btn.innerText = "نشر المهمة 🚀";
-btn.disabled = false;
-
-if (requiresBotAdmin && res && res.bot_is_admin === false) {
-tg.showAlert(res.message || "❌ يجب إضافة البوت @TaskMineTMBot مشرفاً (Admin) في القناة أو المجموعة أولاً للتحقق من المنضمين ورصد المغادرين!");
-return;
-}
-
-if (res && res.success === false && res.message) {
-tg.showAlert(res.message);
-return;
-}
-
-// خصم التكلفة وإضافة الحملة
-balance -= totalCost;
-campaigns.unshift(newCamp);
-saveLocalState();
-updateAllBalances();
-closeCreateCampaignModal();
-switchMarketTab("mine");
-tg.showAlert("🎉 تم إنشاء ونشر مهمتك بنجاح!");
-}
-
-function renderMarketCampaigns() {
-const container = document.getElementById("marketCampaignsContainer");
-let list = campaigns;
-
-if (currentMarketTab === "mine") {
-list = list.filter(c => Number(c.owner_id) === Number(tgUser.id));
-} else {
-// منع التنفيذ الذاتي: استبعاد مهام المستخدم نفسه من تبويب "اكسب"
-list = list.filter(c =>
-c.remaining > 0 &&
-!c.done &&
-Number(c.owner_id) !== Number(tgUser.id)
-);
-}
-
-if (currentMarketFilter !== "ALL") {
-list = list.filter(c => c.platform === currentMarketFilter);
-}
-
-if (list.length === 0) {
-container.innerHTML = &lt;div class="card" style="text-align: center; padding: 35px 18px;"&gt; &lt;div style="font-size: 36px; margin-bottom: 10px;"&gt;📭&lt;/div&gt; &lt;div style="font-weight: 700; font-size: 15px; margin-bottom: 4px;"&gt; ${currentMarketTab === "mine" ? "لم تقم بإنشاء أي مهام بعد" : "لا توجد مهام متاحة حالياً"}
-</div>
-<p style="font-size: 12px; color: var(--text-muted);">
-${currentMarketTab === "mine" ? "اضغط على (+ إنشاء) لإطلاق حملتك الأولى." : "ترقب إضافة مهام وحملات جديدة قريباً!"} &lt;/p&gt; &lt;/div&gt;;
-return;
-}
-
-container.innerHTML = list.map(c => {
-const isOwner = Number(c.owner_id) === Number(tgUser.id);
-const isLinked = c.platform === "Telegram" || Boolean(linkedAccounts[c.platform]);
-let actionArea = "";
-
-if (currentMarketTab === "mine" || isOwner) {
-actionArea = &lt;div style="display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--gold); font-weight: 700;"&gt; &lt;span&gt;المنجز: ${c.total - c.remaining} / ${c.total}&lt;/span&gt; &lt;span style="color: var(--text-muted); font-weight: 500;"&gt;حملتك الخاصة&lt;/span&gt; &lt;/div&gt;;
-} else if (!isLinked) {
-actionArea = &lt;button class="btn-dark-sm" style="width: 100%; padding: 11px; border-color: var(--gold); color: var(--gold);" onclick="openVerifyModal('${c.platform}')">
-اربط حساب ${c.platform} لفتح المهمة &lt;/button&gt;;
-} else {
-actionArea = &lt;div style="display: flex; gap: 8px;"&gt; &lt;button class="btn-dark-sm" style="flex: 1; padding: 10px;" onclick="openExternalUrl('${c.url}')">تنفيذ المهمة 🔗</button>
-<button class="btn-gold-sm" id="chk-${c.id}" style="flex: 1; padding: 10px;" onclick="verifyCampaignTask('${c.id}')">تحقق واستلام ✅</button>
-</div>
-`;
-}
-
-return &lt;div class="campaign-card"&gt; &lt;div class="campaign-top"&gt; &lt;div&gt; &lt;span style="font-size: 11px; color: var(--gold); font-weight: 700;"&gt;${c.platform}</span>
-<div style="font-size: 15px; font-weight: 800; margin-top: 3px;">{c.remaining}</div>
-</div>
-<div class="reward-badge">
-+{actionArea}
-</div>
-`;
-}).join("");
-}
-
-function openExternalUrl(url) {
-if (url.includes("t.me")) tg.openTelegramLink(url);
-else tg.openLink(url);
-}
-
-async function verifyCampaignTask(campId) {
-const camp = campaigns.find(c => c.id === campId);
-if (!camp) return;
-
-// منع التنفيذ الذاتي بشكل قاطع
-if (Number(camp.owner_id) === Number(tgUser.id)) {
-tg.showAlert("⛔ لا يمكنك تنفيذ مهمتك الخاصة بنفسك!");
-return;
-}
-
-const btn = document.getElementById(chk-${campId}`);
-btn.innerText = "جاري الفحص...";
-btn.disabled = true;
-
-const res = await sendToPlatform({
-action: "verify_task",
-campaign_id: camp.id,
-owner_id: camp.owner_id,
-platform: camp.platform,
-action_type: camp.action_type || "",
-url: camp.url,
-reward: camp.reward,
-monitor_leave: camp.platform === "Telegram"
-});
-
-btn.innerText = "تحقق واستلام ✅";
-btn.disabled = false;
-
-if (res && res.verified === true) {
-camp.done = true;
-camp.remaining = Math.max(0, camp.remaining - 1);
-balance += Number(camp.reward);
-completedTasksCount += 1;
-saveLocalState();
-updateAllBalances();
-renderMarketCampaigns();
-tg.showAlert(🎉 تم التحقق وإضافة +${Number(camp.reward).toFixed(3)} TG إلى رصيدك!`);
-} else {
-tg.showAlert(res?.message || "❌ لم يتم التحقق من إتمام المهمة بعد. تأكد من تنفيذ المطلوب ثم حاول مجدداً.");
-}
-}
-
-async function refreshCampaigns() {
-const res = await sendToPlatform({ action: "get_campaigns" });
-if (res && Array.isArray(res.campaigns)) {
-campaigns = res.campaigns;
-renderMarketCampaigns();
-}
-}
-
-// ==================== 5. التعدين السحابي ====================
-setInterval(() => {
-mined += 0.0002; // 0.72 TG / ساعة
-document.getElementById("minedAmount").innerText = mined.toFixed(3);
-}, 1000);
-
-function boostTap() {
-if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
-}
-
-function claimMining() {
-if (mined < 0.001) {
-tg.showAlert("⏳ انتظر قليلاً حتى يتراكم 0.001 TG على الأقل للجمع.");
-return;
-}
-const amount = mined;
-balance += amount;
-mined = 0;
-saveLocalState();
-updateAllBalances();
-sendToPlatform({ action: "claim_mining", amount });
-tg.showAlert(🎉 تم جمع ${amount.toFixed(3)} TG إلى رصيدك الأساسي!);
-}
-
-// ==================== 6. تغيير اللغة ====================
-const translations = {
-ar: {
-hello: "أهلاً يا", tg_balance: "رصيد TG coins 👁️", tier_stone: "حجري", collect_and_create: "اجمع العملات وأنشئ المهام 🚀",
-linked_accounts: "🔗 الحسابات المرتبطة", bio_verify: "التحقق عبر البايو", streak: "سلسلة", day: "يوم",
-today_reward: "مكافأة اليوم", checkin_btn: "⚡ تسجيل الحضور اليومي", invite_title: "🎁 ادعُ أصدقاءك واكسب 10 TG لكل صديق",
-invited_count: "عدد المدعوين الحاليين:", invite_btn: "👥 دعوة الأصدقاء", copy_btn: "نسخ 📋",
-nav_market: "السوق", spendable_balance: "الرصيد القابل للإنفاق 👁️", deposit_btn: "+ شحن", withdraw_btn: "سحب",
-earn_tab: "اكسب", my_tasks_tab: "مهامي", create_btn: "+ إنشاء", filter_all: "الكل",
-assets_label: "الأصول", mining_hint: "التعدين السحابي نشط. اجمع عملات TG إلى رصيدك الأساسي.", collect_btn: "اجمع",
-completed_tasks: "المهام المنجزة", daily_streak: "السلسلة اليومية", language_title: "🌐 اللغة", language_desc: "اختر لغة عرض واجهة التطبيق المناسبة لك:",
-nav_profile: "حسابي", nav_mining: "التعدين", nav_home: "الرئيسية"
-},
-en: {
-hello: "Hello,", tg_balance: "TG coins Balance 👁️", tier_stone: "Stone", collect_and_create: "Collect Coins & Create Tasks 🚀",
-linked_accounts: "🔗 Linked Accounts", bio_verify: "Bio Verification", streak: "Streak", day: "Day",
-today_reward: "Today's Reward", checkin_btn: "⚡ Daily Check-in", invite_title: "🎁 Invite Friends & Earn 10 TG per Friend",
-invited_count: "Invited Friends:", invite_btn: "👥 Invite Friends", copy_btn: "Copy 📋",
-nav_market: "Market", spendable_balance: "Spendable Balance 👁️", deposit_btn: "+ Top Up", withdraw_btn: "Withdraw",
-earn_tab: "Earn", my_tasks_tab: "My Tasks", create_btn: "+ Create", filter_all: "All",
-assets_label: "Assets", mining_hint: "Cloud mining is active. Collect TG coins to your main balance.", collect_btn: "Collect",
-completed_tasks: "Completed Tasks", daily_streak: "Daily Streak", language_title: "🌐 Language", language_desc: "Choose your preferred app display language:",
-nav_profile: "Profile", nav_mining: "Mining", nav_home: "Home"
-}
-};
-
-function changeLanguage(lang) {
-let target = lang;
-if (lang === "auto") {
-const userLang = (tgUser.language_code || "ar").toLowerCase();
-target = userLang.startsWith("en") ? "en" : "ar";
-}
-document.documentElement.dir = target === "ar" ? "rtl" : "ltr";
-document.documentElement.lang = target;
-const dict = translations[target] || translations.ar;
-document.querySelectorAll("[data-i18n]").forEach(el => {
-const key = el.getAttribute("data-i18n");
-if (dict[key]) el.innerText = dict[key];
-});
-}
-
-// ==================== التواصل الموحد مع المنصة ====================
-async function sendToPlatform(payloadData) {
-if (!WEBHOOK_URL || WEBHOOK_URL.includes("PUT_YOUR")) return null;
-try {
-const fullPayload = {
-...payloadData,
-user_id: tgUser.id,
-username: tgUser.username || "",
-first_name: tgUser.first_name || "",
-invited_by: startParam,
-referral_reward: REFERRAL_REWARD,
-initData: tg.initData
-};
-
-const response = await fetch(WEBHOOK_URL, {
-method: "POST",
-headers: { "Content-Type": "application/json" },
-body: JSON.stringify(fullPayload)
-});
-const text = await response.text();
-try {
-return JSON.parse(text);
-} catch (_) {
-return { success: true, raw: text };
-}
-} catch (e) {
-return { success: false, message: "تعذر الاتصال بالمنصة" };
-}
-}
-
-async function initApp() {
-loadLocalState();
-updateAllBalances();
-refreshDailyCheckinTimer();
-renderSocialLists();
-renderMarketCampaigns();
-
-const initRes = await sendToPlatform({ action: "init_user" });
-if (initRes && initRes.success) {
-if (initRes.bot_username) BOT_USERNAME = initRes.bot_username;
-if (typeof initRes.balance === "number") balance = initRes.balance;
-if (typeof initRes.referrals === "number") referralsCount = initRes.referrals;
-if (typeof initRes.completed_tasks === "number") completedTasksCount = initRes.completed_tasks;
-if (typeof initRes.streak_days === "number" && initRes.streak_days >= 1) streakDays = initRes.streak_days;
-if (typeof initRes.last_checkin_time === "number" && initRes.last_checkin_time > 0) {
-lastCheckinTime = initRes.last_checkin_time;
-} else if (initRes.daily_claimed && !lastCheckinTime) {
-lastCheckinTime = Date.now();
-}
-if (initRes.linked_accounts) {
-linkedAccounts = { ...linkedAccounts, ...initRes.linked_accounts };
-renderSocialLists();
-}
-if (Array.isArray(initRes.campaigns)) {
-campaigns = initRes.campaigns;
-renderMarketCampaigns();
-}
-saveLocalState();
-updateAllBalances();
-refreshDailyCheckinTimer();
-}
-}
-
-initApp();
-</script>
+    <!-- ==================== 1. الصفحة الرئيسية ==================== -->
+    <div id="page-home" class="page active">
+        <div class="top-welcome">
+            <div>
+                <div class="brand-subtitle">GO TASK 🚀</div>
+                <div class="welcome-name"><span data-i18n="hello">أهلاً يا</span> <span id="welcomeUserName">User</span></div>
+            </div>
+            <div class="avatar-hex" id="avatarInitial">U</div>
+        </div>
+
+        <!-- 1. الرصيد TG coins -->
+        <div class="hero-balance-card">
+            <div class="hero-top-row">
+                <div class="balance-label" data-i18n="tg_balance">رصيد TG coins 👁️</div>
+                <div class="tier-badge" data-i18n="tier_stone">حجري</div>
+            </div>
+            <div class="hero-amount"><span id="heroBalance">0.000</span> <span class="unit">TG</span></div>
+            <div class="withdraw-progress-info">
+                <span data-i18n="for_withdraw">للسحب</span>
+                <span id="remainingWithdrawText">ينقصك 1000.000</span>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-bar-fill" id="withdrawFill" style="width: 0%;"></div>
+            </div>
+        </div>
+
+        <!-- 2. الحسابات المرتبطة -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title" data-i18n="linked_accounts">🔗 الحسابات المرتبطة</div>
+                <span style="font-size: 11px; color: var(--text-muted);" data-i18n="bio_verify">التحقق عبر البايو</span>
+            </div>
+            <div id="homeSocialList"></div>
+        </div>
+
+        <!-- 3. تسجيل الدخول اليومي -->
+        <div class="card">
+            <div class="streak-top">
+                <div>
+                    <div class="card-title" style="margin-bottom: 2px;">🔥 <span data-i18n="streak">سلسلة</span> <span id="streakDays">1</span> <span data-i18n="day">يوم</span></div>
+                    <div style="font-size: 12px; color: var(--text-muted);">باقي 6 أيام على مكافأة +50</div>
+                    <div class="streak-dots">
+                        <div class="streak-dot active"></div>
+                        <div class="streak-dot"></div>
+                        <div class="streak-dot"></div>
+                        <div class="streak-dot"></div>
+                        <div class="streak-dot"></div>
+                        <div class="streak-dot"></div>
+                        <div class="streak-dot"></div>
+                    </div>
+                </div>
+                <div style="text-align: left;">
+                    <div style="font-size: 11px; color: var(--text-muted);" data-i18n="today_reward">مكافأة اليوم</div>
+                    <div style="font-size: 20px; font-weight: 900; color: var(--gold);">+5.000</div>
+                </div>
+            </div>
+            <button class="btn-checkin" id="dailyCheckinBtn" onclick="claimDailyCheckin()" data-i18n="checkin_btn">⚡ تسجيل الحضور اليومي</button>
+        </div>
+
+        <!-- 4. دعوة الأصدقاء (آخر الصفحة) -->
+        <div class="invite-card">
+            <div style="font-size: 16px; font-weight: 800; margin-bottom: 6px;" data-i18n="invite_title">🎁 ادعُ أصدقاءك واكسب بدون مجهود</div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                <span data-i18n="invited_count">عدد المدعوين الحاليين:</span> <strong class="refCountDisplay" style="color: var(--gold);">0</strong>
+            </p>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-gold-full" style="flex: 3;" onclick="shareReferral()" data-i18n="invite_btn">👥 دعوة الأصدقاء</button>
+                <button class="btn-dark-sm" style="flex: 1; border-radius: 14px;" onclick="copyReferral()" data-i18n="copy_btn">نسخ 📋</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== 2. صفحة السوق ==================== -->
+    <div id="page-market" class="page">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
+            <h2 style="font-size: 22px; font-weight: 900;" data-i18n="nav_market">السوق</h2>
+        </div>
+
+        <!-- بطاقة الرصيد القابل للإنفاق -->
+        <div class="hero-balance-card" style="padding: 18px;">
+            <div class="balance-label" data-i18n="spendable_balance">الرصيد القابل للإنفاق 👁️</div>
+            <div class="hero-amount" style="font-size: 34px; margin: 6px 0 12px;"><span id="marketBalance">0.000</span> <span class="unit">TG</span></div>
+            <div class="market-actions-row">
+                <button class="btn-dark-sm" style="flex: 1; padding: 10px;" onclick="showDepositInfo()" data-i18n="deposit_btn">+ شحن</button>
+                <button class="btn-dark-sm" style="flex: 1; padding: 10px;" onclick="showWithdrawUnavailable()" data-i18n="withdraw_btn">سحب</button>
+            </div>
+        </div>
+
+        <!-- شريط التحكم: اكسب / مهامي / + إنشاء / تحديث -->
+        <div class="market-toolbar">
+            <div class="segment-tabs">
+                <div class="segment-btn active" id="tabEarn" onclick="switchMarketTab('earn')" data-i18n="earn_tab">اكسب</div>
+                <div class="segment-btn" id="tabMyTasks" onclick="switchMarketTab('mine')" data-i18n="my_tasks_tab">مهامي</div>
+            </div>
+            <button class="btn-dark-sm" style="padding: 10px 12px;" onclick="refreshCampaigns()">🔄</button>
+            <button class="btn-gold-sm" style="padding: 10px 14px; font-size: 13px;" onclick="openCreateCampaignModal()" data-i18n="create_btn">+ إنشاء</button>
+        </div>
+
+        <!-- فلاتر المنصات -->
+        <div class="filter-tabs">
+            <div class="filter-tab active" onclick="filterMarketPlatform('ALL', this)" data-i18n="filter_all">الكل</div>
+            <div class="filter-tab" onclick="filterMarketPlatform('Telegram', this)">Telegram</div>
+            <div class="filter-tab" onclick="filterMarketPlatform('X', this)">X</div>
+            <div class="filter-tab" onclick="filterMarketPlatform('Facebook', this)">Facebook</div>
+            <div class="filter-tab" onclick="filterMarketPlatform('TikTok', this)">TikTok</div>
+            <div class="filter-tab" onclick="filterMarketPlatform('YouTube', this)">YouTube</div>
+        </div>
+
+        <!-- حاوية الحملات (فارغة افتراضياً حتى تنشئها أنت) -->
+        <div id="marketCampaignsContainer"></div>
+    </div>
+
+    <!-- ==================== 3. صفحة التعدين ==================== -->
+    <div id="page-mining" class="page">
+        <div class="mining-header-bar">
+            <div class="level-pill">لفل <span id="miningLevel">1</span></div>
+            <div style="font-weight: 800; font-size: 16px;" id="miningUserName">User</div>
+        </div>
+
+        <div class="mining-hero">
+            <div style="font-size: 12px; color: var(--text-muted);" data-i18n="assets_label">الأصول</div>
+            <div style="font-size: 18px; font-weight: 800; margin-top: 2px;">
+                <span id="miningBaseBalance">0.000</span> <span style="color: var(--gold);">TG</span>
+            </div>
+
+            <div class="mined-big-green">+<span id="minedAmount">0.000</span></div>
+            <div class="speed-pill">0.68 GH/s • 0.72 TG/ساعة</div>
+
+            <div class="mining-chart-bg"></div>
+
+            <div class="tg-coin-orb" onclick="boostTap()">TG</div>
+
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 16px; position: relative; z-index: 2;" data-i18n="mining_hint">
+                التعدين السحابي نشط. اجمع عملات TG إلى رصيدك الأساسي.
+            </p>
+
+            <button class="btn-gold-full" style="position: relative; z-index: 2;" onclick="claimMining()" data-i18n="collect_btn">اجمع</button>
+        </div>
+    </div>
+
+    <!-- ==================== 4. صفحة حسابي ==================== -->
+    <div id="page-profile" class="page">
+        <div class="card" style="text-align: center;">
+            <div class="avatar-hex" id="profileAvatarHex" style="width: 64px; height: 64px; font-size: 28px; margin: 0 auto 10px;">U</div>
+            <div id="profileFullName" style="font-size: 19px; font-weight: 800;">User</div>
+            <div id="profileUsername" style="font-size: 14px; color: var(--gold); direction: ltr; margin-top: 3px;">@username</div>
+
+            <div class="profile-stats-grid">
+                <div class="p-stat-box">
+                    <div id="profileBalance" style="font-size: 18px; font-weight: 800; color: var(--gold);">0.000</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;">TG coins</div>
+                </div>
+                <div class="p-stat-box">
+                    <div id="profileCompletedTasks" style="font-size: 18px; font-weight: 800; color: var(--green);">0</div>
+                    <div style="font-size: 11px; color: var(--text-muted); margin-top: 3px;" data-i18n="completed_tasks">المهام المنجزة</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 1. المنصات للربط -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title" data-i18n="linked_accounts">🔗 الحسابات المرتبطة</div>
+            </div>
+            <div id="profileSocialList"></div>
+        </div>
+
+        <!-- 2. إعدادات اللغة -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title" data-i18n="language_title">🌐 اللغة</div>
+            </div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 10px;" data-i18n="language_desc">
+                اختر لغة عرض واجهة التطبيق المناسبة لك:
+            </p>
+            <select id="languageSelector" class="select-field" style="margin-bottom: 0;" onchange="changeLanguage(this.value)">
+                <option value="auto">Auto (Telegram)</option>
+                <option value="ar">العربية (Arabic)</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+
+        <!-- 3. دعوة الأصدقاء مرة أخرى -->
+        <div class="invite-card">
+            <div style="font-size: 16px; font-weight: 800; margin-bottom: 6px;" data-i18n="invite_title">🎁 ادعُ أصدقاءك واكسب بدون مجهود</div>
+            <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                <span data-i18n="invited_count">عدد المدعوين الحاليين:</span> <strong class="refCountDisplay" style="color: var(--gold);">0</strong>
+            </p>
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-gold-full" style="flex: 3;" onclick="shareReferral()" data-i18n="invite_btn">👥 دعوة الأصدقاء</button>
+                <button class="btn-dark-sm" style="flex: 1; border-radius: 14px;" onclick="copyReferral()" data-i18n="copy_btn">نسخ 📋</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة التحقق من البايو ==================== -->
+    <div class="modal-overlay" id="verifyModal">
+        <div class="modal-box">
+            <h3 id="modalPlatformTitle" style="margin-bottom: 8px; color: var(--gold);">ربط الحساب</h3>
+            <p style="font-size: 12px; color: var(--text-muted); line-height: 1.5;">
+                1. انسخ كود التحقق وضعه في <strong>البايو (Bio)</strong> الخاص بحسابك:
+            </p>
+            <div class="code-badge" id="bioVerifyCode" onclick="copyBioCode()">GT-0000</div>
+            <label class="input-label">2. أدخل اسم المستخدم (Username) الصحيح لحسابك:</label>
+            <input type="text" id="socialUsernameInput" class="input-field" style="direction: ltr;" placeholder="@username">
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-gold-full" style="padding: 11px;" id="confirmVerifyBtn" onclick="submitSocialVerification()">تحقق وربط ✅</button>
+                <button class="btn-dark-sm" onclick="closeVerifyModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== نافذة إنشاء حملة جديدة في السوق ==================== -->
+    <div class="modal-overlay" id="createCampaignModal">
+        <div class="modal-box">
+            <h3 style="margin-bottom: 12px; color: var(--gold);">➕ إنشاء حملة / مهمة جديدة</h3>
+
+            <label class="input-label">اختر المنصة:</label>
+            <select id="campPlatform" class="select-field" onchange="updateCampaignActionOptions()">
+                <option value="Telegram">Telegram</option>
+                <option value="X">X</option>
+                <option value="Facebook">Facebook</option>
+                <option value="TikTok">TikTok</option>
+                <option value="YouTube">YouTube</option>
+            </select>
+
+            <label class="input-label">نوع المهمة:</label>
+            <select id="campActionType" class="select-field"></select>
+
+            <label class="input-label">عنوان المهمة (يظهر للمستخدمين):</label>
+            <input type="text" id="campTitle" class="input-field" placeholder="مثال: اشترك في قناتنا الرسمية">
+
+            <label class="input-label" id="campUrlLabel">رابط القناة أو البوت:</label>
+            <input type="url" id="campUrl" class="input-field" style="direction: ltr;" placeholder="https://t.me/...">
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                <div>
+                    <label class="input-label">عدد المنفذين:</label>
+                    <input type="number" id="campCount" class="input-field" value="10" min="1" oninput="calcCampaignCost()">
+                </div>
+                <div>
+                    <label class="input-label">المكافأة لكل شخص (TG):</label>
+                    <input type="number" id="campReward" class="input-field" value="1" min="0.5" step="0.5" oninput="calcCampaignCost()">
+                </div>
+            </div>
+
+            <div style="background: #0b0c0e; padding: 12px; border-radius: 12px; border: 1px solid var(--card-border); margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center;">
+                <span style="font-size: 13px; color: var(--text-muted);">التكلفة الإجمالية:</span>
+                <strong style="color: var(--gold); font-size: 16px;"><span id="campTotalCost">10.000</span> TG</strong>
+            </div>
+
+            <div style="display: flex; gap: 10px;">
+                <button class="btn-gold-full" style="padding: 12px;" id="submitCampBtn" onclick="submitNewCampaign()">نشر المهمة 🚀</button>
+                <button class="btn-dark-sm" onclick="closeCreateCampaignModal()">إلغاء</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== شريط التنقل السفلي ==================== -->
+    <div class="bottom-nav">
+        <div class="nav-item" onclick="switchPage('profile', this)">
+            <span style="font-size: 20px;">👤</span>
+            <span data-i18n="nav_profile">حسابي</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('mining', this)">
+            <span style="font-size: 20px;">✦</span>
+            <span data-i18n="nav_mining">التعدين</span>
+        </div>
+        <div class="nav-item" onclick="switchPage('market', this)">
+            <span style="font-size: 20px;">🏪</span>
+            <span data-i18n="nav_market">السوق</span>
+        </div>
+        <div class="nav-item active" onclick="switchPage('home', this)">
+            <span style="font-size: 20px;">🏠</span>
+            <span data-i18n="nav_home">الرئيسية</span>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+
+        // ================= إعدادات البوت والمنصة =================
+        let BOT_USERNAME = "YourBotUsername"; // يتم تحديثه تلقائياً من المنصة أو ضع يوزر بوتك هنا بدون @
+        const WEBHOOK_URL = "PUT_YOUR_NEW_WEBHOOK_URL_HERE"; // ضع رابط Webhook الجديد هنا
+        const TEST_ADMIN_UID = 8052667357;
+        const MIN_WITHDRAW = 1000.000;
+        // ========================================================
+
+        // جلب بيانات المستخدم تلقائياً
+        const tgUser = tg.initDataUnsafe?.user || { id: 0, first_name: "زائر", username: "" };
+        const startParam = tg.initDataUnsafe?.start_param || "";
+        const isTestAdmin = Number(tgUser.id) === TEST_ADMIN_UID;
+        const tgHandle = tgUser.username ? `@${tgUser.username}` : `ID: ${tgUser.id}`;
+
+        // الرصيد الابتدائي: 0.000 للمستخدم الجديد، و 500.000 لحسابك التجريبي فقط
+        let balance = isTestAdmin ? 500.000 : 0.000;
+        let mined = 0.000;
+        let completedTasksCount = 0;
+        let referralsCount = 0;
+        let dailyClaimed = false;
+        let selectedPlatform = "";
+
+        const socialPlatforms = ["X", "Facebook", "TikTok", "YouTube"];
+        let linkedAccounts = {};
+
+        // السوق نظيف تماماً من الحملات الافتراضية
+        let campaigns = [];
+        let currentMarketTab = "earn";
+        let currentMarketFilter = "ALL";
+
+        // تحديث الأسماء والبيانات التلقائية في الواجهة
+        const firstName = tgUser.first_name || "User";
+        const firstChar = firstName.charAt(0).toUpperCase();
+        document.getElementById("welcomeUserName").innerText = firstName;
+        document.getElementById("miningUserName").innerText = firstName;
+        document.getElementById("profileFullName").innerText = firstName;
+        document.getElementById("avatarInitial").innerText = firstChar;
+        document.getElementById("profileAvatarHex").innerText = firstChar;
+        document.getElementById("profileUsername").innerText = tgHandle;
+
+        const userBioCode = `GT-${String(tgUser.id || "10000").slice(-5)}`;
+        document.getElementById("bioVerifyCode").innerText = userBioCode;
+
+        function getInviteUrl() {
+            return `https://t.me/${BOT_USERNAME}?start=${tgUser.id}`;
+        }
+
+        function updateAllBalances() {
+            const bStr = balance.toFixed(3);
+            document.getElementById("heroBalance").innerText = bStr;
+            document.getElementById("marketBalance").innerText = bStr;
+            document.getElementById("miningBaseBalance").innerText = bStr;
+            document.getElementById("profileBalance").innerText = bStr;
+            document.getElementById("minedAmount").innerText = mined.toFixed(3);
+            document.getElementById("profileCompletedTasks").innerText = completedTasksCount;
+
+            document.querySelectorAll(".refCountDisplay").forEach(el => el.innerText = referralsCount);
+
+            const remaining = Math.max(0, MIN_WITHDRAW - balance);
+            const pct = Math.min(100, (balance / MIN_WITHDRAW) * 100);
+            document.getElementById("remainingWithdrawText").innerText = remaining > 0 ? `ينقصك ${remaining.toFixed(3)}` : "جاهز ✅";
+            document.getElementById("withdrawFill").style.width = `${pct}%`;
+
+            const level = Math.floor(balance / 100) + 1;
+            document.getElementById("miningLevel").innerText = level;
+        }
+
+        function switchPage(pageId, navEl) {
+            document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+            document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+            document.getElementById(`page-${pageId}`).classList.add("active");
+            navEl.classList.add("active");
+        }
+
+        // ==================== 1. الحسابات المرتبطة ====================
+        function renderSocialLists() {
+            const lists = [document.getElementById("homeSocialList"), document.getElementById("profileSocialList")];
+            lists.forEach(container => {
+                if (!container) return;
+                // Telegram مربوط تلقائياً دائماً
+                let html = `
+                    <div class="platform-row">
+                        <div>
+                            <div style="font-weight: 700; font-size: 14px;">Telegram</div>
+                            <span style="color: var(--green); font-size: 12px;">✅ مرتبط تلقائياً (${tgHandle})</span>
+                        </div>
+                        <span style="color: var(--green); font-size: 12px; font-weight: 700;">مفعّل</span>
+                    </div>
+                `;
+
+                socialPlatforms.forEach(plat => {
+                    const linkedUser = linkedAccounts[plat];
+                    const statusHtml = linkedUser
+                        ? `<span style="color: var(--green); font-size: 12px;">✅ مرتبط (${linkedUser})</span>`
+                        : `<span style="color: var(--text-muted); font-size: 12px;">غير مرتبط</span>`;
+                    const btnHtml = linkedUser
+                        ? `<button class="btn-danger-sm" onclick="unlinkSocial('${plat}')">إلغاء الربط</button>`
+                        : `<button class="btn-gold-sm" onclick="openVerifyModal('${plat}')">اربط</button>`;
+
+                    html += `
+                        <div class="platform-row">
+                            <div>
+                                <div style="font-weight: 700; font-size: 14px;">${plat}</div>
+                                ${statusHtml}
+                            </div>
+                            ${btnHtml}
+                        </div>
+                    `;
+                });
+                container.innerHTML = html;
+            });
+        }
+
+        function openVerifyModal(plat) {
+            selectedPlatform = plat;
+            document.getElementById("modalPlatformTitle").innerText = `ربط وتأكيد حساب ${plat}`;
+            document.getElementById("socialUsernameInput").value = "";
+            document.getElementById("verifyModal").style.display = "flex";
+        }
+
+        function closeVerifyModal() {
+            document.getElementById("verifyModal").style.display = "none";
+        }
+
+        function copyBioCode() {
+            navigator.clipboard.writeText(userBioCode);
+            tg.showAlert(`تم نسخ الكود: ${userBioCode}`);
+        }
+
+        async function submitSocialVerification() {
+            const rawVal = document.getElementById("socialUsernameInput").value.trim();
+            const cleanUser = rawVal.replace(/^@/, "");
+            const validRegex = /^[a-zA-Z0-9._]{3,32}$/;
+
+            if (!validRegex.test(cleanUser)) {
+                tg.showAlert("⚠️ اسم المستخدم غير صالح! أدخل يوزر حقيقي (أحرف إنجليزية وأرقام فقط).");
+                return;
+            }
+
+            const btn = document.getElementById("confirmVerifyBtn");
+            btn.innerText = "جاري التحقق من البايو...";
+            btn.disabled = true;
+
+            const res = await sendToPlatform({
+                action: "verify_social",
+                platform: selectedPlatform,
+                target_username: `@${cleanUser}`,
+                expected_code: userBioCode
+            });
+
+            btn.innerText = "تحقق وربط ✅";
+            btn.disabled = false;
+
+            if (res && res.verified === true) {
+                linkedAccounts[selectedPlatform] = `@${cleanUser}`;
+                renderSocialLists();
+                renderMarketCampaigns();
+                closeVerifyModal();
+                tg.showAlert(`تم التحقق وربط حساب ${selectedPlatform} بنجاح! ✅`);
+            } else {
+                tg.showAlert(res?.message || `❌ فشل التحقق! تأكد من وضع الكود (${userBioCode}) في البايو الخاص بحسابك ثم حاول مجدداً.`);
+            }
+        }
+
+        async function unlinkSocial(plat) {
+            delete linkedAccounts[plat];
+            renderSocialLists();
+            renderMarketCampaigns();
+            await sendToPlatform({ action: "unlink_social", platform: plat });
+            tg.showAlert(`تم إلغاء ربط حساب ${plat}`);
+        }
+
+        // ==================== 2. تسجيل الحضور اليومي ====================
+        function claimDailyCheckin() {
+            if (dailyClaimed) return;
+            dailyClaimed = true;
+            balance += 5.000;
+            updateAllBalances();
+
+            const btn = document.getElementById("dailyCheckinBtn");
+            btn.innerText = "✅ تم تسجيل حضور اليوم";
+            btn.classList.add("claimed");
+
+            sendToPlatform({ action: "daily_checkin" });
+            tg.showAlert("🎉 تم تسجيل حضورك اليومي وإضافة +5.000 TG coins!");
+        }
+
+        // ==================== 3. دعوة الأصدقاء ====================
+        function shareReferral() {
+            if (BOT_USERNAME === "YourBotUsername") {
+                tg.showAlert("⚠️ يرجى ضبط يوزر البوت أولاً في الإعدادات أو عبر المنصة.");
+                return;
+            }
+            const text = encodeURIComponent("انضم معي في GO TASK 🚀 واجمع عملات TG coins مجاناً!");
+            const url = encodeURIComponent(getInviteUrl());
+            tg.openTelegramLink(`https://t.me/share/url?url=${url}&text=${text}`);
+        }
+
+        function copyReferral() {
+            navigator.clipboard.writeText(getInviteUrl());
+            tg.showAlert("تم نسخ رابط الدعوة الخاص بك ✅");
+        }
+
+        // ==================== 4. السوق وإنشاء الحملات ====================
+        function showWithdrawUnavailable() {
+            tg.showAlert("⏳ السحب غير متاح الآن.. استمر في جمع عملات TG coins ومضاعفة رصيدك استعداداً لفتح السحب قريباً! 🚀");
+        }
+
+        function showDepositInfo() {
+            tg.showAlert("💡 يمكنك استخدام رصيدك الحالي في إنشاء الحملات مباشرة، أو شحن رصيد إضافي عبر مراسلة إدارة البوت.");
+        }
+
+        function switchMarketTab(tab) {
+            currentMarketTab = tab;
+            document.getElementById("tabEarn").classList.toggle("active", tab === "earn");
+            document.getElementById("tabMyTasks").classList.toggle("active", tab === "mine");
+            renderMarketCampaigns();
+        }
+
+        function filterMarketPlatform(plat, el) {
+            currentMarketFilter = plat;
+            document.querySelectorAll(".filter-tab").forEach(t => t.classList.remove("active"));
+            el.classList.add("active");
+            renderMarketCampaigns();
+        }
+
+        const platformActionOptions = {
+            Telegram: [
+                { val: "tg_channel", label: "اشتراك في قناة تيليجرام", placeholder: "https://t.me/channel" },
+                { val: "tg_group", label: "انضمام إلى مجموعة تيليجرام", placeholder: "https://t.me/group" },
+                { val: "tg_bot", label: "تشغيل بوت تيليجرام", placeholder: "https://t.me/my_bot" }
+            ],
+            X: [
+                { val: "x_follow", label: "متابعة حساب على X", placeholder: "https://x.com/username" },
+                { val: "x_repost", label: "إعادة نشر تغريدة (Repost)", placeholder: "https://x.com/user/status/..." },
+                { val: "x_like", label: "إعجاب بتغريدة (Like)", placeholder: "https://x.com/user/status/..." }
+            ],
+            Facebook: [
+                { val: "fb_page", label: "متابعة صفحة فيسبوك", placeholder: "https://facebook.com/page" },
+                { val: "fb_like", label: "إعجاب بمنشور فيسبوك", placeholder: "https://facebook.com/..." }
+            ],
+            TikTok: [
+                { val: "tt_follow", label: "متابعة حساب تيك توك", placeholder: "https://tiktok.com/@username" },
+                { val: "tt_like", label: "إعجاب بفيديو تيك توك", placeholder: "https://tiktok.com/@user/video/..." }
+            ],
+            YouTube: [
+                { val: "yt_sub", label: "اشتراك في قناة يوتيوب", placeholder: "https://youtube.com/@channel" },
+                { val: "yt_like", label: "مشاهدة وإعجاب بفيديو", placeholder: "https://youtu.be/..." }
+            ]
+        };
+
+        function updateCampaignActionOptions() {
+            const plat = document.getElementById("campPlatform").value;
+            const actionSelect = document.getElementById("campActionType");
+            const urlInput = document.getElementById("campUrl");
+            const options = platformActionOptions[plat] || [];
+
+            actionSelect.innerHTML = options.map(o => `<option value="${o.val}">${o.label}</option>`).join("");
+            if (options[0]) urlInput.placeholder = options[0].placeholder;
+        }
+
+        function calcCampaignCost() {
+            const count = Math.max(0, Number(document.getElementById("campCount").value) || 0);
+            const reward = Math.max(0, Number(document.getElementById("campReward").value) || 0);
+            document.getElementById("campTotalCost").innerText = (count * reward).toFixed(3);
+        }
+
+        function openCreateCampaignModal() {
+            updateCampaignActionOptions();
+            calcCampaignCost();
+            document.getElementById("createCampaignModal").style.display = "flex";
+        }
+
+        function closeCreateCampaignModal() {
+            document.getElementById("createCampaignModal").style.display = "none";
+        }
+
+        async function submitNewCampaign() {
+            const platform = document.getElementById("campPlatform").value;
+            const actionType = document.getElementById("campActionType").value;
+            const title = document.getElementById("campTitle").value.trim();
+            const url = document.getElementById("campUrl").value.trim();
+            const count = parseInt(document.getElementById("campCount").value, 10);
+            const reward = parseFloat(document.getElementById("campReward").value);
+            const totalCost = count * reward;
+
+            if (!title || !url || count < 1 || reward <= 0) {
+                tg.showAlert("⚠️ يرجى ملء جميع الحقول بشكل صحيح.");
+                return;
+            }
+
+            if (balance < totalCost) {
+                tg.showAlert(`⚠️ رصيدك غير كافٍ! التكلفة ${totalCost.toFixed(3)} TG ورصيدك الحالي ${balance.toFixed(3)} TG.`);
+                return;
+            }
+
+            const btn = document.getElementById("submitCampBtn");
+            btn.innerText = "جاري النشر...";
+            btn.disabled = true;
+
+            const newCamp = {
+                id: "camp_" + Date.now(),
+                owner_id: tgUser.id,
+                platform,
+                action_type: actionType,
+                title,
+                url,
+                remaining: count,
+                total: count,
+                reward,
+                done: false
+            };
+
+            const res = await sendToPlatform({ action: "create_campaign", campaign: newCamp, cost: totalCost });
+
+            btn.innerText = "نشر المهمة 🚀";
+            btn.disabled = false;
+
+            // خصم التكلفة وإضافة الحملة
+            balance -= totalCost;
+            campaigns.unshift(newCamp);
+            updateAllBalances();
+            closeCreateCampaignModal();
+            switchMarketTab("mine");
+            tg.showAlert("🎉 تم إنشاء ونشر مهمتك بنجاح!");
+        }
+
+        function renderMarketCampaigns() {
+            const container = document.getElementById("marketCampaignsContainer");
+            let list = campaigns;
+
+            if (currentMarketTab === "mine") {
+                list = list.filter(c => Number(c.owner_id) === Number(tgUser.id));
+            } else {
+                list = list.filter(c => c.remaining > 0 && !c.done);
+            }
+
+            if (currentMarketFilter !== "ALL") {
+                list = list.filter(c => c.platform === currentMarketFilter);
+            }
+
+            if (list.length === 0) {
+                container.innerHTML = `
+                    <div class="card" style="text-align: center; padding: 35px 18px;">
+                        <div style="font-size: 36px; margin-bottom: 10px;">📭</div>
+                        <div style="font-weight: 700; font-size: 15px; margin-bottom: 4px;">
+                            ${currentMarketTab === "mine" ? "لم تقم بإنشاء أي مهام بعد" : "لا توجد مهام متاحة حالياً"}
+                        </div>
+                        <p style="font-size: 12px; color: var(--text-muted);">
+                            ${currentMarketTab === "mine" ? "اضغط على (+ إنشاء) لإطلاق حملتك الأولى." : "ترقب إضافة مهام وحملات جديدة قريباً!"}
+                        </p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = list.map(c => {
+                const isLinked = c.platform === "Telegram" || Boolean(linkedAccounts[c.platform]);
+                let actionArea = "";
+
+                if (currentMarketTab === "mine") {
+                    actionArea = `
+                        <div style="font-size: 12px; color: var(--gold); font-weight: 700;">
+                            المنجز: ${c.total - c.remaining} / ${c.total}
+                        </div>
+                    `;
+                } else if (!isLinked) {
+                    actionArea = `
+                        <button class="btn-dark-sm" style="width: 100%; padding: 11px; border-color: var(--gold); color: var(--gold);" onclick="openVerifyModal('${c.platform}')">
+                            اربط حساب ${c.platform} لفتح المهمة
+                        </button>
+                    `;
+                } else {
+                    actionArea = `
+                        <div style="display: flex; gap: 8px;">
+                            <button class="btn-dark-sm" style="flex: 1; padding: 10px;" onclick="openExternalUrl('${c.url}')">تنفيذ المهمة 🔗</button>
+                            <button class="btn-gold-sm" id="chk-${c.id}" style="flex: 1; padding: 10px;" onclick="verifyCampaignTask('${c.id}')">تحقق واستلام ✅</button>
+                        </div>
+                    `;
+                }
+
+                return `
+                    <div class="campaign-card">
+                        <div class="campaign-top">
+                            <div>
+                                <span style="font-size: 11px; color: var(--gold); font-weight: 700;">${c.platform}</span>
+                                <div style="font-size: 15px; font-weight: 800; margin-top: 3px;">${c.title}</div>
+                                <div style="font-size: 11px; color: var(--text-muted); margin-top: 4px;">متبقي: ${c.remaining}</div>
+                            </div>
+                            <div class="reward-badge">
+                                +${Number(c.reward).toFixed(2)}<div style="font-size: 10px; color: var(--text-muted);">TG</div>
+                            </div>
+                        </div>
+                        ${actionArea}
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function openExternalUrl(url) {
+            if (url.includes("t.me")) tg.openTelegramLink(url);
+            else tg.openLink(url);
+        }
+
+        async function verifyCampaignTask(campId) {
+            const camp = campaigns.find(c => c.id === campId);
+            if (!camp) return;
+
+            const btn = document.getElementById(`chk-${campId}`);
+            btn.innerText = "جاري الفحص...";
+            btn.disabled = true;
+
+            const res = await sendToPlatform({
+                action: "verify_task",
+                campaign_id: camp.id,
+                platform: camp.platform,
+                url: camp.url,
+                reward: camp.reward
+            });
+
+            btn.innerText = "تحقق واستلام ✅";
+            btn.disabled = false;
+
+            if (res && res.verified === true) {
+                camp.done = true;
+                camp.remaining = Math.max(0, camp.remaining - 1);
+                balance += Number(camp.reward);
+                completedTasksCount += 1;
+                updateAllBalances();
+                renderMarketCampaigns();
+                tg.showAlert(`🎉 تم التحقق وإضافة +${Number(camp.reward).toFixed(3)} TG إلى رصيدك!`);
+            } else {
+                tg.showAlert(res?.message || "❌ لم يتم التحقق من إتمام المهمة بعد. تأكد من الاشتراك ثم حاول مجدداً.");
+            }
+        }
+
+        async function refreshCampaigns() {
+            const res = await sendToPlatform({ action: "get_campaigns" });
+            if (res && Array.isArray(res.campaigns)) {
+                campaigns = res.campaigns;
+                renderMarketCampaigns();
+            }
+        }
+
+        // ==================== 5. التعدين السحابي ====================
+        setInterval(() => {
+            mined += 0.0002; // 0.72 TG / ساعة
+            document.getElementById("minedAmount").innerText = mined.toFixed(3);
+        }, 1000);
+
+        function boostTap() {
+            if (tg.HapticFeedback) tg.HapticFeedback.impactOccurred("light");
+        }
+
+        function claimMining() {
+            if (mined < 0.001) {
+                tg.showAlert("⏳ انتظر قليلاً حتى يتراكم 0.001 TG على الأقل للجمع.");
+                return;
+            }
+            const amount = mined;
+            balance += amount;
+            mined = 0;
+            updateAllBalances();
+            sendToPlatform({ action: "claim_mining", amount });
+            tg.showAlert(`🎉 تم جمع ${amount.toFixed(3)} TG إلى رصيدك الأساسي!`);
+        }
+
+        // ==================== 6. تغيير اللغة ====================
+        const translations = {
+            ar: {
+                hello: "أهلاً يا", tg_balance: "رصيد TG coins 👁️", tier_stone: "حجري", for_withdraw: "للسحب",
+                linked_accounts: "🔗 الحسابات المرتبطة", bio_verify: "التحقق عبر البايو", streak: "سلسلة", day: "يوم",
+                today_reward: "مكافأة اليوم", checkin_btn: "⚡ تسجيل الحضور اليومي", invite_title: "🎁 ادعُ أصدقاءك واكسب بدون مجهود",
+                invited_count: "عدد المدعوين الحاليين:", invite_btn: "👥 دعوة الأصدقاء", copy_btn: "نسخ 📋",
+                nav_market: "السوق", spendable_balance: "الرصيد القابل للإنفاق 👁️", deposit_btn: "+ شحن", withdraw_btn: "سحب",
+                earn_tab: "اكسب", my_tasks_tab: "مهامي", create_btn: "+ إنشاء", filter_all: "الكل",
+                assets_label: "الأصول", mining_hint: "التعدين السحابي نشط. اجمع عملات TG إلى رصيدك الأساسي.", collect_btn: "اجمع",
+                completed_tasks: "المهام المنجزة", language_title: "🌐 اللغة", language_desc: "اختر لغة عرض واجهة التطبيق المناسبة لك:",
+                nav_profile: "حسابي", nav_mining: "التعدين", nav_home: "الرئيسية"
+            },
+            en: {
+                hello: "Hello,", tg_balance: "TG coins Balance 👁️", tier_stone: "Stone", for_withdraw: "To Withdraw",
+                linked_accounts: "🔗 Linked Accounts", bio_verify: "Bio Verification", streak: "Streak", day: "Day",
+                today_reward: "Today's Reward", checkin_btn: "⚡ Daily Check-in", invite_title: "🎁 Invite Friends & Earn Effortlessly",
+                invited_count: "Invited Friends:", invite_btn: "👥 Invite Friends", copy_btn: "Copy 📋",
+                nav_market: "Market", spendable_balance: "Spendable Balance 👁️", deposit_btn: "+ Top Up", withdraw_btn: "Withdraw",
+                earn_tab: "Earn", my_tasks_tab: "My Tasks", create_btn: "+ Create", filter_all: "All",
+                assets_label: "Assets", mining_hint: "Cloud mining is active. Collect TG coins to your main balance.", collect_btn: "Collect",
+                completed_tasks: "Completed Tasks", language_title: "🌐 Language", language_desc: "Choose your preferred app display language:",
+                nav_profile: "Profile", nav_mining: "Mining", nav_home: "Home"
+            }
+        };
+
+        function changeLanguage(lang) {
+            let target = lang;
+            if (lang === "auto") {
+                const userLang = (tgUser.language_code || "ar").toLowerCase();
+                target = userLang.startsWith("en") ? "en" : "ar";
+            }
+            document.documentElement.dir = target === "ar" ? "rtl" : "ltr";
+            document.documentElement.lang = target;
+            const dict = translations[target] || translations.ar;
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) el.innerText = dict[key];
+            });
+        }
+
+        // ==================== التواصل الموحد مع المنصة ====================
+        async function sendToPlatform(payloadData) {
+            if (!WEBHOOK_URL || WEBHOOK_URL.includes("PUT_YOUR")) return null;
+            try {
+                const fullPayload = {
+                    ...payloadData,
+                    user_id: tgUser.id,
+                    username: tgUser.username || "",
+                    first_name: tgUser.first_name || "",
+                    invited_by: startParam,
+                    initData: tg.initData
+                };
+
+                const response = await fetch(WEBHOOK_URL, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(fullPayload)
+                });
+                return await response.json();
+            } catch (e) {
+                return { success: false, message: "تعذر الاتصال بالمنصة" };
+            }
+        }
+
+        async function initApp() {
+            updateAllBalances();
+            renderSocialLists();
+            renderMarketCampaigns();
+
+            const initRes = await sendToPlatform({ action: "init_user" });
+            if (initRes && initRes.success) {
+                if (initRes.bot_username) BOT_USERNAME = initRes.bot_username;
+                if (typeof initRes.balance === "number") balance = initRes.balance;
+                if (typeof initRes.referrals === "number") referralsCount = initRes.referrals;
+                if (typeof initRes.completed_tasks === "number") completedTasksCount = initRes.completed_tasks;
+                if (initRes.daily_claimed) {
+                    dailyClaimed = true;
+                    const btn = document.getElementById("dailyCheckinBtn");
+                    btn.innerText = "✅ تم تسجيل حضور اليوم";
+                    btn.classList.add("claimed");
+                }
+                if (initRes.linked_accounts) {
+                    linkedAccounts = initRes.linked_accounts;
+                    renderSocialLists();
+                }
+                if (Array.isArray(initRes.campaigns)) {
+                    campaigns = initRes.campaigns;
+                    renderMarketCampaigns();
+                }
+                updateAllBalances();
+            }
+        }
+
+        initApp();
+    </script>
 </body>
 </html>
